@@ -90,7 +90,7 @@ async function checkService(s) {
     if (vercelAnalytics) {
       const r = await get(new URL("/_vercel/insights/script.js", s.url).href);
       if (!r.ok) add("warn", "analytics-off", `Vercel Web Analytics가 꺼져 있음 (스크립트 ${r.status || r.error}) → 방문자 수가 0으로 쌓이는 중`,
-        "Vercel → 이 프로젝트 → Analytics 탭 → Enable (무료)");
+        "Analytics 탭에서 Enable 확인 → 켜져 있으면 프로덕션 재배포(vercel --prod) 후 /_vercel/insights/script.js가 열리는지 확인 (Enable 전에 배포된 버전은 계속 404)");
     } else if (!cfAnalytics && !gaTag && !s.ga) {
       add("warn", "no-analytics", "방문자 측정 도구가 없음 → 이 서비스는 판정할 숫자가 안 쌓임",
         "Vercel이면 Analytics 탭에서 Enable 후 index.html에 스크립트 추가, Cloudflare면 Web Analytics 켜기");
@@ -206,7 +206,7 @@ async function checkService(s) {
     { step: "deploy",    label: "배포",            done: pageOk, auto: true,
       how: "배포 후 services.json에 url 등록" },
     { step: "analytics", label: "방문자 측정",      done: !has("analytics-off") && !has("no-analytics") && !has("ga"), auto: true,
-      how: "Vercel → 프로젝트 → Analytics → Enable" },
+      how: "Analytics Enable 후 프로덕션 재배포" },
     { step: "preview",   label: "링크 미리보기",    done: !has("og-image"), auto: true,
       how: "1200×630 og:image 추가" },
     { step: "search",    label: "검색 등록",        done: seoDone, auto: !!s.seo,
