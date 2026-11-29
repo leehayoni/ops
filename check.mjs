@@ -193,6 +193,34 @@ async function checkService(s) {
     }
   }
 
+  // 6.5) 출시 체크리스트 — 자동 확인 가능한 건 봇이, 나머지는 services.json의 "launch"로 기록
+  const has = (pre) => findings.some((f) => f.level !== "info" && f.check.startsWith(pre));
+  const L = s.launch || {};
+  const deployedDays = s.deployed ? Math.floor((now - new Date(s.deployed)) / 864e5) : null;
+  const pageOk = result.pages.length > 0 && result.pages.every((p) => p.status >= 200 && p.status < 400);
+  const portalDone = (s.portals || []).some((p) => ["review", "live"].includes(p.status));
+  const seoDone = s.seo
+    ? !has("seo:") && !!s.searchConsole
+    : (L.search ? true : null);
+  result.launch = [
+    { step: "deploy",    label: "배포",            done: pageOk, auto: true,
+      how: "배포 후 services.json에 url 등록" },
+    { step: "analytics", label: "방문자 측정",      done: !has("analytics-off") && !has("no-analytics") && !has("ga"), auto: true,
+      how: "Vercel → 프로젝트 → Analytics → Enable" },
+    { step: "preview",   label: "링크 미리보기",    done: !has("og-image"), auto: true,
+      how: "1200×630 og:image 추가" },
+    { step: "search",    label: "검색 등록",        done: seoDone, auto: !!s.seo,
+      how: s.seo ? "robots.txt·sitemap.xml 추가, Search Console 인증 후 services.json에 \"searchConsole\": \"날짜\"" : "필요 없으면 그대로 두기 (해당 없음)" },
+    { step: "promote",   label: "홍보·포털 올리기", done: !!L.promoted || portalDone, auto: false,
+      how: "홍보했으면 services.json \"launch\": { \"promoted\": \"날짜 채널\" }" },
+    { step: "review",    label: "첫 주 숫자 확인",  done: !!L.reviewed, auto: false,
+      how: "배포 7일 뒤 방문자·유입 확인 → \"launch\": { \"reviewed\": \"날짜 한 줄 판정\" }" },
+  ];
+  if (deployedDays != null && deployedDays >= 7 && !L.reviewed) {
+    add("warn", "launch-review", `배포 ${deployedDays}일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때`,
+      "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록");
+  }
+
   // 7) 운영 메모
   if (!s.repo) add("info", "no-repo", "GitHub 리포 없음 → 코드 백업·피드백 이슈 수집이 안 됨");
   if (s.seasonEnds && today > s.seasonEnds) add("info", "season", `시즌 종료(${s.seasonEnds}) → 접기 검토`);
@@ -211,6 +239,10 @@ for (const r of results) {
   r.state = worst(r);
   const top = [...r.findings].filter((f) => f.fix).sort((a, b) => rank[a.level] - rank[b.level])[0];
   r.next = top ? { level: top.level, msg: top.msg, fix: top.fix } : null;
+  if (!r.next && r.launch) {
+    const todo = r.launch.find((x) => x.done === false);
+    if (todo) r.next = { level: "info", msg: `출시 체크: ${todo.label}`, fix: todo.how };
+  }
 }
 writeFileSync("status.json", JSON.stringify({ checkedAt: now.toISOString(), results }, null, 2));
 
