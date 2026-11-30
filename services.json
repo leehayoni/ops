@@ -142,7 +142,13 @@
       "launch": {
         "promoted": "2026-11-23 Reddit r/LLMDevs"
       },
-      "payer": "AI 빌더 (제휴 링크 수수료)"
+      "payer": "AI 빌더 (제휴 링크 수수료)",
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 4,
+        "revenue": 0,
+        "note": "GA 7일 활성 사용자 4(서울 3·네덜란드 1), 유입 direct·aitntnews·Threads 각 1, Reddit 0, 주요 이벤트(제휴 클릭) 측정 없음"
+      }
     },
     {
       "id": "mulgil",
