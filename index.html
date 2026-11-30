@@ -68,6 +68,17 @@
   .steps span.na { opacity:.5; text-decoration:line-through; }
   .dot.info { background:#5b8def; }
   .retired-list { margin-top:22px; color:var(--sub); font-size:14px; }
+  .money { display:grid; gap:10px; margin-bottom:28px; }
+  @media (min-width:720px) { .money { grid-template-columns:repeat(3,1fr); } }
+  .bucket { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .bucket h3 { margin:0 0 8px; font-size:15px; }
+  .bucket.keep h3 { color:var(--grn); } .bucket.update h3 { color:var(--yel); } .bucket.retire h3 { color:var(--red); }
+  .bucket ul { margin:0; padding:0; list-style:none; }
+  .bucket li { padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
+  .bucket li:first-child { border-top:0; }
+  .bucket .why { color:var(--sub); font-size:13px; }
+  .vtag { font-size:12px; font-weight:800; padding:2px 8px; border-radius:6px; margin-left:4px; }
+  .vtag.keep { background:var(--grn-soft); color:var(--grn); } .vtag.update { background:var(--yel-soft); color:var(--yel); } .vtag.retire { background:var(--red-soft); color:var(--red); }
   footer { margin-top:36px; font-size:13px; color:var(--sub); }
   footer a { color:inherit; }
   .err { background:var(--red-soft); color:var(--red); padding:14px 16px; border-radius:12px; }
@@ -81,6 +92,10 @@
   </header>
   <div class="summary" id="summary"></div>
 
+  <section>
+    <h2>수익화 판정</h2>
+    <div class="money" id="money"></div>
+  </section>
   <section>
     <h2>오늘 할 일</h2>
     <div class="todo"><ol id="todo"></ol></div>
@@ -126,6 +141,16 @@ function render(data){
   const sum = document.getElementById('summary');
   [['fail','🔴 문제'],['warn','🟡 주의'],['ok','🟢 정상']].forEach(([s, t]) => sum.appendChild(el('span', 'pill', `${t} ${count(s)}`)));
 
+  const VB = { keep:'🟢 유지', update:'🟡 업데이트', retire:'🔴 제거예정' };
+  const money = document.getElementById('money');
+  ['keep','update','retire'].forEach(b => {
+    const list = active.filter(r => r.verdict && r.verdict.bucket === b);
+    const box = el('div', `bucket ${b}`); box.appendChild(el('h3', null, `${VB[b]} ${list.length}`));
+    const ul = el('ul');
+    if (!list.length) ul.appendChild(el('li', 'why', '없음'));
+    list.forEach(r => { const li = el('li'); li.appendChild(el('b', null, r.name)); li.appendChild(el('div', 'why', r.verdict.reason)); if (r.verdict.fix) li.appendChild(el('div', 'why', `→ ${r.verdict.fix}`)); ul.appendChild(li); });
+    box.appendChild(ul); money.appendChild(box);
+  });
   const todo = document.getElementById('todo');
   const tasks = active.filter(r => r.next).sort((a, b) => ORDER[a.next.level] - ORDER[b.next.level]);
   if (!tasks.length) todo.appendChild(el('div', 'empty', '오늘은 할 일이 없어요. 전부 정상입니다.'));
@@ -140,7 +165,9 @@ function render(data){
     const c = el('article', `card ${r.state}`);
     const row = el('div', 'row'); row.appendChild(el('span', `dot ${r.state}`));
     const h = el('h3'); const a = el('a', null, r.name); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; h.appendChild(a);
-    row.append(h, el('span', `state ${r.state}`, LABEL[r.state])); c.appendChild(row);
+    row.append(h, el('span', `state ${r.state}`, LABEL[r.state]));
+    if (r.verdict) row.appendChild(el('span', `vtag ${r.verdict.bucket}`, ({keep:'유지',update:'업데이트',retire:'제거예정'})[r.verdict.bucket]));
+    c.appendChild(row);
 
     if (r.launch) {
       const req = r.launch.filter(x => x.done !== null), ok = req.filter(x => x.done).length;
@@ -157,6 +184,7 @@ function render(data){
     (r.pages || []).forEach(p => facts.appendChild(el('span', null, `${p.path} ${p.status || '실패'} · ${p.ms}ms`)));
     (r.api || []).forEach(p => facts.appendChild(el('span', null, `API ${p.name} ${p.status || '실패'}`)));
     (r.portals || []).forEach(p => facts.appendChild(el('span', null, `${p.name}: ${({review:'심사 중',live:'출시됨',rejected:'반려',draft:'준비 중'})[p.status] || p.status}`)));
+    if (r.metrics) facts.appendChild(el('span', null, `${r.metrics.date} · ${r.metrics.users != null ? `사용자 ${r.metrics.users}` : `주 방문 ${r.metrics.visitors7d ?? '?'}`} · 매출 ${(r.metrics.revenue || 0).toLocaleString('ko-KR')}원`));
     if (r.repo) facts.appendChild(el('span', null, `최근 커밋 ${(r.repo.lastCommit || '-').slice(0, 10)} · 신고 ${r.repo.openUserIssues}건`));
     c.appendChild(facts);
 

@@ -8,6 +8,10 @@ const SLOW_MS = 4000;
 const PRICE_MAX_AGE_DAYS = 30;
 const MONEY_PATTERNS = /referralCode=|[?&](ref|via|aff|affiliate|referral)=|adsbygoogle|googlesyndication/i;
 const COMMERCIAL = new Set(["affiliate", "ads", "paid"]);
+// 수익화 판정 기준
+const GRACE_DAYS = 14;        // 배포 후 이 기간은 판정 유예
+const MIN_VISITORS_7D = 30;   // 유예 이후 주 방문이 이보다 적고 매출 0이면 제거예정
+const METRIC_MAX_AGE = 14;    // metrics가 이보다 오래되면 "숫자 기록 필요"
 
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
@@ -55,12 +59,48 @@ function sameOriginScripts(html, base) {
   return [...out];
 }
 
+
+const daysSince = (d) => Math.floor((now - new Date(d)) / 864e5);
+const addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5).toISOString().slice(0, 10);
+
+// 수익화 관점 판정: keep(유지) | update(업데이트) | retire(제거예정)
+function moneyVerdict(s) {
+  const m = s.metrics || {};
+  const rev = m.revenue || 0;
+  const v = (bucket, reason, fix = null) => ({ bucket, reason, fix });
+  const deployedDays = s.deployed ? daysSince(s.deployed) : null;
+  if (s.decision) return v(s.decision.bucket, `${s.decision.reason} (직접 결정 ${s.decision.date})`, s.decision.fix || null);
+  if (rev > 0) return v("keep", `매출 ${rev.toLocaleString("ko-KR")}원 발생`, "매출이 나는 경로를 더 키우기");
+  if (s.test) {
+    const t = s.test;
+    if (!t.start) return v("update", `${t.name} 준비 완료, 아직 시작 전`, `게시한 날을 services.json test.start에 기록 (목표: ${t.goal})`);
+    const end = addDays(t.start, t.days || 14);
+    if (today <= end) return v("keep", `${t.name} 진행 중 · ${end} 판정 (목표 ${t.goal})`);
+    if (!t.result) return v("update", `${t.name} 판정일(${end}) 지남`, `${t.data || "결과"} 확인 → test.result 기록, 목표 미달이면 decision: retire`);
+    return v("update", `${t.name} 결과: ${t.result}`, "결과를 보고 decision(keep/retire) 기록");
+  }
+  if (s.seasonEnds) return v("retire", `시즌 서비스 · ${s.seasonEnds} 종료`, "종료일이 지나면 status: retired");
+  if (!s.payer) return v("retire", "돈 낼 사람이 정해지지 않음", "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기");
+  if (!m.date || daysSince(m.date) > METRIC_MAX_AGE) return v("update", "최근 숫자 기록 없음", "7일 방문자·매출을 services.json metrics에 기록");
+  if (s.money === "none") return v("update", `돈 낼 사람(${s.payer})은 있는데 돈 받는 장치가 없음`, "결제·제휴·광고 중 하나 붙이기");
+  const vis = m.visitors7d ?? 0;
+  if (deployedDays != null && deployedDays >= GRACE_DAYS && vis < MIN_VISITORS_7D)
+    return v("retire", `배포 ${deployedDays}일 · 주 방문 ${vis}명 · 매출 0`, "추가 작업 중단");
+  if (deployedDays != null && deployedDays < GRACE_DAYS)
+    return v("update", `매출 0 · 주 방문 ${vis}명 (유예 ${addDays(s.deployed, GRACE_DAYS)}까지)`, `${addDays(s.deployed, GRACE_DAYS)}까지 주 방문 ${MIN_VISITORS_7D}명 넘기기, 못 넘기면 제거예정으로 자동 전환`);
+  return v("update", `매출 0 · 주 방문 ${vis}명`, "돈 받는 장치의 전환을 한 번 더 시도");
+}
+
 async function checkService(s) {
   const findings = []; // { level: fail|warn|info, check, msg }
   const add = (level, check, msg, fix) => findings.push({ level, check, msg, ...(fix ? { fix } : {}) });
   const result = { id: s.id, name: s.name, url: s.url, status: s.status, pages: [], api: [], findings };
 
   if (s.status !== "active") return result;
+  result.verdict = moneyVerdict(s);
+  if (s.metrics) result.metrics = s.metrics;
+  if (s.kind) result.kind = s.kind;
+  if (s.kind === "figma-plugin") return result; // 웹 점검 대상 아님, 수익화 판정만
 
   // 1) 페이지 응답
   let firstHtml = "";
@@ -253,6 +293,15 @@ for (const r of results) {
   const api = r.api.map((a) => `${a.name} ${a.status}`).join("<br>") || "-";
   const rp = r.repo ? `${r.repo.name} · ${(r.repo.lastCommit || "-").slice(0, 10)} · ${r.repo.openUserIssues}건` : "-";
   md += `| [${r.name}](${r.url}) | ${st} | ${pages} | ${api} | ${rp} |\n`;
+}
+const BUCKET = { keep: "🟢 유지", update: "🟡 업데이트", retire: "🔴 제거예정" };
+md += `\n## 수익화 판정\n\n`;
+for (const b of ["keep", "update", "retire"]) {
+  const list = results.filter((r) => r.verdict && r.verdict.bucket === b);
+  md += `### ${BUCKET[b]} (${list.length})\n\n`;
+  for (const r of list) md += `- **${r.name}** — ${r.verdict.reason}${r.verdict.fix ? ` → ${r.verdict.fix}` : ""}\n`;
+  if (!list.length) md += `- 없음\n`;
+  md += `\n`;
 }
 md += `\n## 발견 사항\n\n`;
 for (const r of results) for (const f of r.findings) md += `- ${icon[f.level]} **${r.name}** — ${f.msg}\n`;
