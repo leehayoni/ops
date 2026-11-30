@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T07:28:09.024Z",
+  "checkedAt": "2026-11-30T08:23:13.448Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,11 +10,21 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 312
+          "ms": 223
         }
       ],
       "api": [],
       "findings": [],
+      "verdict": {
+        "bucket": "retire",
+        "reason": "돈 낼 사람이 정해지지 않음",
+        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 5,
+        "revenue": 0
+      },
       "portals": [],
       "repo": {
         "name": "leehayoni/dolbom-map",
@@ -100,34 +110,47 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 107
+          "ms": 240
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 821
+          "ms": 875
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 717
+          "ms": 677
         }
       ],
       "findings": [
         {
-          "level": "info",
+          "level": "warn",
           "check": "portal:CrazyGames",
-          "msg": "CrazyGames 심사 중 (2일째)"
+          "msg": "CrazyGames 반려 — 품질 기준 미달로 반려",
+          "fix": "반려 사유 확인 후 수정해서 재제출"
         }
       ],
+      "verdict": {
+        "bucket": "update",
+        "reason": "매출 0 · 주 방문 16명 (유예 2026-12-04까지)",
+        "fix": "2026-12-04까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 16,
+        "revenue": 0,
+        "note": "커피 버튼 클릭 11회, 실제 후원은 미확인"
+      },
       "portals": [
         {
           "name": "CrazyGames",
-          "status": "review",
-          "since": "2026-11-27",
-          "url": "https://developer.crazygames.com"
+          "status": "rejected",
+          "since": "2026-11-30",
+          "url": "https://developer.crazygames.com",
+          "note": "품질 기준 미달로 반려"
         }
       ],
       "repo": {
@@ -191,8 +214,12 @@
           "how": "배포 7일 뒤 방문자·유입 확인 → \"launch\": { \"reviewed\": \"날짜 한 줄 판정\" }"
         }
       ],
-      "state": "ok",
-      "next": null
+      "state": "warn",
+      "next": {
+        "level": "warn",
+        "msg": "CrazyGames 반려 — 품질 기준 미달로 반려",
+        "fix": "반려 사유 확인 후 수정해서 재제출"
+      }
     },
     {
       "id": "kimjang",
@@ -203,7 +230,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 222
+          "ms": 206
         }
       ],
       "api": [],
@@ -223,7 +250,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 7일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 8일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -232,6 +259,17 @@
           "msg": "GitHub 리포 없음 → 코드 백업·피드백 이슈 수집이 안 됨"
         }
       ],
+      "verdict": {
+        "bucket": "retire",
+        "reason": "시즌 서비스 · 2026-12-31 종료",
+        "fix": "종료일이 지나면 status: retired"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 0,
+        "revenue": 0,
+        "note": "분석 미설치"
+      },
       "portals": [],
       "launch": [
         {
@@ -293,24 +331,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 108
+          "ms": 191
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 172
+          "ms": 49
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 38
+          "ms": 60
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 177,
+          "ms": 166,
           "asOf": "2026-11-23"
         }
       ],
@@ -326,8 +364,25 @@
           "check": "policy",
           "msg": "Vercel Hobby(비상업 전용)에서 수익 모델 'affiliate' 운영 중 → 프로젝트 정지 위험",
           "fix": "Cloudflare Pages(무료, 상업 이용 가능)로 이전"
+        },
+        {
+          "level": "warn",
+          "check": "launch-review",
+          "msg": "배포 7일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
+      "verdict": {
+        "bucket": "update",
+        "reason": "매출 0 · 주 방문 4명 (유예 2026-12-07까지)",
+        "fix": "2026-12-07까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 4,
+        "revenue": 0,
+        "note": "GA 7일 활성 사용자 4(서울 3·네덜란드 1), 유입 direct·aitntnews·Threads 각 1, Reddit 0, 주요 이벤트(제휴 클릭) 측정 없음"
+      },
       "portals": [],
       "repo": {
         "name": "arklyonoff-code/Goleu-AI",
@@ -397,7 +452,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 322
+          "ms": 227
         }
       ],
       "api": [],
@@ -409,6 +464,16 @@
           "fix": "Analytics 탭에서 Enable 확인 → 켜져 있으면 프로덕션 재배포(vercel --prod) 후 /_vercel/insights/script.js가 열리는지 확인 (Enable 전에 배포된 버전은 계속 404)"
         }
       ],
+      "verdict": {
+        "bucket": "retire",
+        "reason": "돈 낼 사람이 정해지지 않음",
+        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "visitors7d": 12,
+        "revenue": 0
+      },
       "portals": [],
       "repo": {
         "name": "leehayoni/mulgil-quest",
@@ -468,6 +533,39 @@
         "msg": "Vercel Web Analytics가 꺼져 있음 (스크립트 404) → 방문자 수가 0으로 쌓이는 중",
         "fix": "Analytics 탭에서 Enable 확인 → 켜져 있으면 프로덕션 재배포(vercel --prod) 후 /_vercel/insights/script.js가 열리는지 확인 (Enable 전에 배포된 버전은 계속 404)"
       }
+    },
+    {
+      "id": "dsai-free",
+      "name": "Design System AI (피그마 플러그인)",
+      "url": "https://www.figma.com/community/plugin/1518864076543910996",
+      "status": "active",
+      "pages": [],
+      "api": [],
+      "findings": [],
+      "verdict": {
+        "bucket": "update",
+        "reason": "Pro 가짜 문 테스트 준비 완료, 아직 시작 전",
+        "fix": "게시한 날을 services.json test.start에 기록 (목표: 버튼 클릭 20 · 이메일 5 · 팀용 체크 비율 확인 (월구독 vs 일회성 클릭 비교))"
+      },
+      "metrics": {
+        "date": "2026-11-30",
+        "users": 739,
+        "revenue": 0
+      },
+      "kind": "figma-plugin",
+      "state": "ok",
+      "next": null
+    },
+    {
+      "id": "dsai-auditor",
+      "name": "Design System AI Auditor (유료 플러그인)",
+      "url": "https://arkly.gumroad.com/l/hbkyvk",
+      "status": "retired",
+      "pages": [],
+      "api": [],
+      "findings": [],
+      "state": "retired",
+      "next": null
     }
   ]
 }
