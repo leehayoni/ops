@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T16:06:01.957Z",
+  "checkedAt": "2026-12-02T21:34:45.998Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,7 +10,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 197
+          "ms": 466
         }
       ],
       "api": [],
@@ -110,19 +110,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 111
+          "ms": 224
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 1130
+          "ms": 765
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 745
+          "ms": 701
         }
       ],
       "findings": [
@@ -230,7 +230,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 104
+          "ms": 400
         }
       ],
       "api": [],
@@ -250,7 +250,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 9일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 10일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -331,24 +331,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 208
+          "ms": 224
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 14
+          "ms": 196
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 61
+          "ms": 113
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 150,
+          "ms": 100,
           "asOf": "2026-11-23"
         }
       ],
@@ -368,7 +368,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 8일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 9일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -387,7 +387,7 @@
       "repo": {
         "name": "arklyonoff-code/Goleu-AI",
         "private": false,
-        "lastCommit": "2026-12-01T10:02:44Z",
+        "lastCommit": "2026-12-02T01:48:55Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -452,7 +452,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 145
+          "ms": 460
         }
       ],
       "api": [],
