@@ -99,6 +99,7 @@ async function checkService(s) {
   if (s.status !== "active") return result;
   result.verdict = moneyVerdict(s);
   if (s.metrics) result.metrics = s.metrics;
+  if (s.panel) result.panel = s.panel;
   if (s.kind) result.kind = s.kind;
   if (s.kind === "figma-plugin") return result; // 웹 점검 대상 아님, 수익화 판정만
 
