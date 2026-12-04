@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T21:34:45.998Z",
+  "checkedAt": "2026-12-04T01:06:19.606Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,20 +10,25 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 466
+          "ms": 369
         }
       ],
       "api": [],
       "findings": [],
       "verdict": {
         "bucket": "retire",
-        "reason": "돈 낼 사람이 정해지지 않음",
-        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
+        "reason": "2차 평가: 돈 낼 사람 없음 + 패널 0/19 + 주 방문 5 (직접 결정 2026-12-03)",
+        "fix": null
       },
       "metrics": {
         "date": "2026-11-30",
         "visitors7d": 5,
-        "revenue": 0
+        "revenue": 0,
+        "note": "대기명단 폼 누적 응답 2건 (11/18 이후)"
+      },
+      "panel": {
+        "date": "2026-11-30",
+        "result": "가상 손님 19명 중 이메일 등록 0, 거절 1순위 \"구청·주민센터에 묻는다\" 9명"
       },
       "portals": [],
       "repo": {
@@ -110,19 +115,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 224
+          "ms": 173
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 765
+          "ms": 738
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 701
+          "ms": 768
         }
       ],
       "findings": [
@@ -134,15 +139,19 @@
         }
       ],
       "verdict": {
-        "bucket": "update",
-        "reason": "매출 0 · 주 방문 16명 (유예 2026-12-04까지)",
-        "fix": "2026-12-04까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+        "bucket": "retire",
+        "reason": "2차 평가: 패널 후원 0/20, CrazyGames 반려, 주 방문 16 (직접 결정 2026-12-03)",
+        "fix": null
       },
       "metrics": {
         "date": "2026-11-30",
         "visitors7d": 16,
         "revenue": 0,
         "note": "커피 버튼 클릭 11회, 실제 후원은 미확인"
+      },
+      "panel": {
+        "date": "2026-11-30",
+        "result": "가상 손님 20명 중 후원 0, \"웹게임엔 돈 안 낸다\" 15명"
       },
       "portals": [
         {
@@ -230,7 +239,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 400
+          "ms": 155
         }
       ],
       "api": [],
@@ -250,7 +259,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 10일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 12일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -261,8 +270,8 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "시즌 서비스 · 2026-12-31 종료",
-        "fix": "종료일이 지나면 status: retired"
+        "reason": "시즌 서비스, 12/31 종료 (직접 결정 2026-12-03)",
+        "fix": null
       },
       "metrics": {
         "date": "2026-11-30",
@@ -331,24 +340,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 224
+          "ms": 303
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 196
+          "ms": 66
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 113
+          "ms": 98
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 100,
+          "ms": 194,
           "asOf": "2026-11-23"
         }
       ],
@@ -368,7 +377,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 9일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 11일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -382,6 +391,10 @@
         "visitors7d": 4,
         "revenue": 0,
         "note": "GA 7일 활성 사용자 4(서울 3·네덜란드 1), 유입 direct·aitntnews·Threads 각 1, Reddit 0, 주요 이벤트(제휴 클릭) 측정 없음"
+      },
+      "panel": {
+        "date": "2026-11-30",
+        "result": "가상 손님 20명 중 사용 4(모두 1회), 거절 1순위 \"ChatGPT에 묻는다\" 10명"
       },
       "portals": [],
       "repo": {
@@ -452,7 +465,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 460
+          "ms": 298
         }
       ],
       "api": [],
@@ -466,13 +479,17 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "돈 낼 사람이 정해지지 않음",
-        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
+        "reason": "2차 평가: 결제 의향 신호(텀블벅·스팀)는 있으나 주 방문 12명, 손님 요구가 수십 시간 제작이라 보류 — 유입 생기면 재검토 (직접 결정 2026-12-03)",
+        "fix": null
       },
       "metrics": {
         "date": "2026-11-30",
         "visitors7d": 12,
         "revenue": 0
+      },
+      "panel": {
+        "date": "2026-11-30",
+        "result": "가상 손님 20명 중 플레이 10·결제 0, 일부 \"텀블벅·스팀이면 낸다\""
       },
       "portals": [],
       "repo": {
@@ -543,14 +560,19 @@
       "api": [],
       "findings": [],
       "verdict": {
-        "bucket": "update",
-        "reason": "Pro 가짜 문 테스트 준비 완료, 아직 시작 전",
-        "fix": "게시한 날을 services.json test.start에 기록 (목표: 버튼 클릭 20 · 이메일 5 · 팀용 체크 비율 확인 (월구독 vs 일회성 클릭 비교))"
+        "bucket": "keep",
+        "reason": "Pro 가짜 문 테스트 진행 중 · 2026-12-14 판정 (목표 버튼 클릭 20 · 이메일 5 · 팀용 체크 비율 확인 (월구독 vs 일회성 클릭 비교))",
+        "fix": null
       },
       "metrics": {
+        "date": "2026-12-03",
+        "users": 742,
+        "revenue": 0,
+        "note": "게시 3일, 폼 기록 view·click·signup 0건 (테스트 응답 1건 제외)"
+      },
+      "panel": {
         "date": "2026-11-30",
-        "users": 739,
-        "revenue": 0
+        "result": "가상 손님 20명 중 구매 0 ($19 기준), 수용 가격 $3~15"
       },
       "kind": "figma-plugin",
       "state": "ok",
