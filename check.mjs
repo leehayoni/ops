@@ -63,6 +63,21 @@ function sameOriginScripts(html, base) {
 const daysSince = (d) => Math.floor((now - new Date(d)) / 864e5);
 const addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5).toISOString().slice(0, 10);
 
+// 유입 추세: metricsHistory(과거 기록) + metrics(최신)로 주간 방문 변화 계산
+function trafficTrend(s) {
+  const pts = [...(s.metricsHistory || [])];
+  if (s.metrics && !pts.some((p) => p.date === s.metrics.date)) pts.push(s.metrics);
+  const vals = pts.filter((p) => p.visitors7d != null).sort((a, b) => a.date.localeCompare(b.date));
+  if (!vals.length) return { dir: "unknown", label: "숫자 없음", latest: null };
+  const latest = vals[vals.length - 1], prev = vals[vals.length - 2];
+  if (!prev) return { dir: "new", label: `주 ${latest.visitors7d}명 (비교 기록 없음)`, latest: latest.visitors7d, date: latest.date };
+  const diff = latest.visitors7d - prev.visitors7d;
+  const pct = prev.visitors7d ? Math.round((diff / prev.visitors7d) * 100) : null;
+  const dir = diff > 0 ? "up" : diff < 0 ? "down" : "flat";
+  const arrow = { up: "↑", down: "↓", flat: "→" }[dir];
+  return { dir, label: `주 ${latest.visitors7d}명 ${arrow} (${prev.date} ${prev.visitors7d}명 대비 ${pct == null ? diff : (pct > 0 ? "+" : "") + pct + "%"})`, latest: latest.visitors7d, date: latest.date };
+}
+
 // 수익화 관점 판정: keep(유지) | update(업데이트) | retire(제거예정)
 function moneyVerdict(s) {
   const m = s.metrics || {};
@@ -98,6 +113,7 @@ async function checkService(s) {
 
   if (s.status !== "active") return result;
   result.verdict = moneyVerdict(s);
+  result.trend = trafficTrend(s);
   if (s.metrics) result.metrics = s.metrics;
   if (s.panel) result.panel = s.panel;
   if (s.kind) result.kind = s.kind;
@@ -279,33 +295,23 @@ const rank = { fail: 0, warn: 1, info: 2 };
 for (const r of results) {
   r.state = worst(r);
   const top = [...r.findings].filter((f) => f.fix).sort((a, b) => rank[a.level] - rank[b.level])[0];
-  r.next = top ? { level: top.level, msg: top.msg, fix: top.fix } : null;
-  if (!r.next && r.launch) {
-    const todo = r.launch.find((x) => x.done === false);
-    if (todo) r.next = { level: "info", msg: `출시 체크: ${todo.label}`, fix: todo.how };
-  }
+  r.next = r.verdict && r.verdict.fix ? { level: r.verdict.bucket === "retire" ? "warn" : "info", msg: r.verdict.reason, fix: r.verdict.fix } : null;
 }
 writeFileSync("status.json", JSON.stringify({ checkedAt: now.toISOString(), results }, null, 2));
 
-let md = `# 서비스 운영 상태\n\n점검 시각: ${now.toISOString()} (UTC)\n\n| 서비스 | 상태 | 페이지 | API | 리포 (최근 커밋 · 열린 신고) |\n|---|---|---|---|---|\n`;
-for (const r of results) {
-  const st = { ok: "🟢 정상", warn: "🟡 주의", fail: "🔴 문제", retired: "⚫ 접음" }[worst(r)];
-  const pages = r.pages.map((p) => `${p.path} ${p.status} (${p.ms}ms)`).join("<br>") || "-";
-  const api = r.api.map((a) => `${a.name} ${a.status}`).join("<br>") || "-";
-  const rp = r.repo ? `${r.repo.name} · ${(r.repo.lastCommit || "-").slice(0, 10)} · ${r.repo.openUserIssues}건` : "-";
-  md += `| [${r.name}](${r.url}) | ${st} | ${pages} | ${api} | ${rp} |\n`;
-}
 const BUCKET = { keep: "🟢 유지", update: "🟡 업데이트", retire: "🔴 제거예정" };
-md += `\n## 수익화 판정\n\n`;
+const TREND = { up: "📈", down: "📉", flat: "➖", new: "🆕", unknown: "❔" };
+let md = `# 유입·수익화 보고\n\n점검 시각: ${now.toISOString()} (UTC)\n\n봇은 두 가지만 본다: 유입이 늘고 있는가, 수익화 여지가 있는가.\n\n`;
 for (const b of ["keep", "update", "retire"]) {
   const list = results.filter((r) => r.verdict && r.verdict.bucket === b);
-  md += `### ${BUCKET[b]} (${list.length})\n\n`;
-  for (const r of list) md += `- **${r.name}** — ${r.verdict.reason}${r.verdict.fix ? ` → ${r.verdict.fix}` : ""}\n`;
-  if (!list.length) md += `- 없음\n`;
+  md += `## ${BUCKET[b]} (${list.length})\n\n`;
+  if (!list.length) { md += `- 없음\n\n`; continue; }
+  md += `| 서비스 | 유입 | 수익화 판단 | 다음 할 일 |\n|---|---|---|---|\n`;
+  for (const r of list) md += `| [${r.name}](${r.url}) | ${TREND[r.trend.dir]} ${r.trend.label} | ${r.verdict.reason} | ${r.verdict.fix || "-"} |\n`;
   md += `\n`;
 }
-md += `\n## 발견 사항\n\n`;
-for (const r of results) for (const f of r.findings) md += `- ${icon[f.level]} **${r.name}** — ${f.msg}\n`;
+const downs = results.flatMap((r) => r.findings.filter((f) => f.check.startsWith("down:")).map((f) => `- 🔴 **${r.name}** — ${f.msg} (사이트가 꺼지면 유입이 0이 됨)`));
+if (downs.length) md += `## 접속 불가\n\n${downs.join("\n")}\n`;
 writeFileSync("STATUS.md", md);
 console.log(md);
 
@@ -322,7 +328,7 @@ if (token && repo) {
   const openByTitle = new Map((Array.isArray(open) ? open : []).map((i) => [i.title, i]));
   const wanted = new Set();
   for (const r of results) {
-    for (const f of r.findings.filter((f) => f.level !== "info")) {
+    for (const f of r.findings.filter((f) => f.check.startsWith("down:"))) {
       const title = `[ops] ${r.name}: ${f.check}`;
       wanted.add(title);
       if (!openByTitle.has(title)) {

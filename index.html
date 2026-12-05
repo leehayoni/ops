@@ -87,7 +87,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>내 서비스 상태</h1>
+    <h1>내 서비스 · 유입과 수익화</h1>
     <div class="meta" id="checked">불러오는 중…</div>
   </header>
   <div class="summary" id="summary"></div>
@@ -97,7 +97,7 @@
     <div class="money" id="money"></div>
   </section>
   <section>
-    <h2>오늘 할 일</h2>
+    <h2>수익화 다음 할 일</h2>
     <div class="todo"><ol id="todo"></ol></div>
   </section>
 
@@ -169,7 +169,7 @@ function render(data){
     if (r.verdict) row.appendChild(el('span', `vtag ${r.verdict.bucket}`, ({keep:'유지',update:'업데이트',retire:'제거예정'})[r.verdict.bucket]));
     c.appendChild(row);
 
-    if (r.launch) {
+    if (false && r.launch) {
       const req = r.launch.filter(x => x.done !== null), ok = req.filter(x => x.done).length;
       const box = el('div', 'launch');
       const lbl = el('div', 'lbl'); lbl.append(el('span', null, '출시 체크리스트'), el('span', null, `${ok} / ${req.length}`));
@@ -184,13 +184,14 @@ function render(data){
     (r.pages || []).forEach(p => facts.appendChild(el('span', null, `${p.path} ${p.status || '실패'} · ${p.ms}ms`)));
     (r.api || []).forEach(p => facts.appendChild(el('span', null, `API ${p.name} ${p.status || '실패'}`)));
     (r.portals || []).forEach(p => facts.appendChild(el('span', null, `${p.name}: ${({review:'심사 중',live:'출시됨',rejected:'반려',draft:'준비 중'})[p.status] || p.status}`)));
+    if (r.trend) facts.appendChild(el('span', null, `유입 ${({up:'📈',down:'📉',flat:'➖',new:'🆕',unknown:'❔'})[r.trend.dir]} ${r.trend.label}`));
     if (r.metrics) facts.appendChild(el('span', null, `${r.metrics.date} · ${r.metrics.users != null ? `사용자 ${r.metrics.users}` : `주 방문 ${r.metrics.visitors7d ?? '?'}`} · 매출 ${(r.metrics.revenue || 0).toLocaleString('ko-KR')}원`));
     if (r.panel) facts.appendChild(el('span', null, `패널 ${r.panel.date}: ${r.panel.result}`));
     if (r.repo) facts.appendChild(el('span', null, `최근 커밋 ${(r.repo.lastCommit || '-').slice(0, 10)} · 신고 ${r.repo.openUserIssues}건`));
     c.appendChild(facts);
 
     const others = (r.findings || []);
-    if (others.length) {
+    if (false && others.length) {
       const d = el('details'); d.appendChild(el('summary', null, `점검 결과 ${others.length}건 보기`));
       const ul = el('ul');
       others.forEach(f => { const li = el('li'); li.append(`${({fail:'🔴',warn:'🟡',info:'⚪'})[f.level]} ${f.msg}`); if (f.fix) li.appendChild(el('div', 'fix', `→ ${f.fix}`)); ul.appendChild(li); });

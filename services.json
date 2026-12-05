@@ -1,5 +1,5 @@
 {
-  "_설명": "운영 대상 서비스 목록. 새 서비스를 배포하면 여기에 한 줄 추가한다. status: active | retired. money: none | donation | affiliate | ads | paid portals: [{name, status: draft|review|live|rejected, since, url, note}]. seo: true면 robots.txt·sitemap.xml·Search Console까지 점검. launch: {promoted: \"날짜 채널\", reviewed: \"날짜 한 줄 판정\", search: \"날짜\"(seo 아닌 서비스에서 검색 등록했을 때)} — 출시 체크리스트 중 봇이 자동 확인 못 하는 단계. 수익화 판정용: payer(돈 낼 사람 한 줄, 없으면 null), metrics: {date, visitors7d, revenue(원), note}, test: {name, start, days, goal, data, result}, decision: {bucket: keep|update|retire, date, reason}(직접 결정이 봇 판정보다 우선). kind: \"figma-plugin\"이면 웹 점검 없이 판정만.",
+  "_설명": "운영 대상 서비스 목록. 새 서비스를 배포하면 여기에 한 줄 추가한다. status: active | retired. money: none | donation | affiliate | ads | paid portals: [{name, status: draft|review|live|rejected, since, url, note}]. seo: true면 robots.txt·sitemap.xml·Search Console까지 점검. launch: {promoted: \"날짜 채널\", reviewed: \"날짜 한 줄 판정\", search: \"날짜\"(seo 아닌 서비스에서 검색 등록했을 때)} — 출시 체크리스트 중 봇이 자동 확인 못 하는 단계. 수익화 판정용: payer(돈 낼 사람 한 줄, 없으면 null), metrics: {date, visitors7d, revenue(원), note}, test: {name, start, days, goal, data, result}, decision: {bucket: keep|update|retire, date, reason}(직접 결정이 봇 판정보다 우선). kind: \"figma-plugin\"이면 웹 점검 없이 판정만. metricsHistory: [{date, visitors7d}] 과거 주간 방문 기록(유입 추세 계산용). 새 숫자를 넣을 때 기존 metrics를 여기로 옮긴다.",
   "accounts": {
     "_설명": "GitHub 계정별로 비공개 리포를 읽을 토큰(ops 리포 Secrets 이름). 공개 리포는 토큰 없이 읽힌다.",
     "leehayoni": "LEEHAYONI_TOKEN",
@@ -38,7 +38,13 @@
         "bucket": "retire",
         "date": "2026-12-03",
         "reason": "2차 평가: 돈 낼 사람 없음 + 패널 0/19 + 주 방문 5"
-      }
+      },
+      "metricsHistory": [
+        {
+          "date": "2026-11-27",
+          "visitors7d": 9
+        }
+      ]
     },
     {
       "id": "menu-photo-shop",
@@ -104,7 +110,13 @@
         "bucket": "retire",
         "date": "2026-12-03",
         "reason": "2차 평가: 패널 후원 0/20, CrazyGames 반려, 주 방문 16"
-      }
+      },
+      "metricsHistory": [
+        {
+          "date": "2026-11-27",
+          "visitors7d": 32
+        }
+      ]
     },
     {
       "id": "kimjang",
@@ -209,7 +221,13 @@
         "bucket": "retire",
         "date": "2026-12-03",
         "reason": "2차 평가: 결제 의향 신호(텀블벅·스팀)는 있으나 주 방문 12명, 손님 요구가 수십 시간 제작이라 보류 — 유입 생기면 재검토"
-      }
+      },
+      "metricsHistory": [
+        {
+          "date": "2026-11-27",
+          "visitors7d": 14
+        }
+      ]
     },
     {
       "id": "dsai-free",
@@ -311,8 +329,9 @@
       ],
       "repo": null,
       "ga": null,
-      "money": "none",
-      "payer": null
+      "money": "ads",
+      "payer": "애드센스 광고 (검색 유입 방문자)",
+      "note": "애드센스에만 집중 (2026-12-05 결정). 동네 카페·이용자 직접 결제는 안 함"
     }
   ]
 }
