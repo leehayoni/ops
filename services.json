@@ -259,6 +259,32 @@
         "fix": "Figma·Gumroad에서 unpublish 후 status: retired"
       },
       "note": "2026-11-30 접기로 결정 (Gumroad 판매 0건). Figma·Gumroad unpublish, 라이선스 서버는 유지"
+    },
+    {
+      "id": "haylab",
+      "name": "HAYLAB (모션 토큰·디자인 시스템 팩)",
+      "deployed": "2026-12-04",
+      "status": "active",
+      "url": "https://haylabsite.vercel.app",
+      "pages": [
+        "/",
+        "/guide/",
+        "/notify/"
+      ],
+      "repo": "leehayoni/haylab",
+      "ga": null,
+      "money": "paid",
+      "payer": "AI 빌더·인디해커·바이브 코더 (전체 팩 $79, Gumroad)",
+      "test": {
+        "name": "웨이트리스트 검증",
+        "start": "2026-12-04",
+        "days": 14,
+        "goal": "웨이트리스트 30명 이상이면 유료 출시",
+        "data": "/notify/ 신청 → Google Sheets(Apps Script)"
+      },
+      "launch": {
+        "promoted": "2026-12-04 Instagram·Threads 쇼케이스 릴스"
+      }
     }
   ]
 }
