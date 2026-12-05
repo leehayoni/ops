@@ -285,6 +285,34 @@
       "launch": {
         "promoted": "2026-12-04 Instagram·Threads 쇼케이스 릴스"
       }
+    },
+    {
+      "id": "sajanghaebom",
+      "name": "사장해봄 (저가커피 창업 생존 시뮬레이터)",
+      "deployed": "2026-12-05",
+      "status": "active",
+      "url": "https://sajanghaebom.vercel.app",
+      "pages": [
+        "/"
+      ],
+      "repo": null,
+      "ga": null,
+      "money": "paid",
+      "payer": "매물을 보고 있는 저가커피 예비 창업자 (계약 전 협상 리포트 39,000원)"
+    },
+    {
+      "id": "lattemap",
+      "name": "라떼맵 (상일·강일·미사 개인카페 라떼 가격)",
+      "deployed": "2026-12-05",
+      "status": "active",
+      "url": "https://lattemap.vercel.app",
+      "pages": [
+        "/"
+      ],
+      "repo": null,
+      "ga": null,
+      "money": "none",
+      "payer": null
     }
   ]
 }
