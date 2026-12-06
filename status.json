@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T07:46:17.577Z",
+  "checkedAt": "2026-12-06T07:33:54.018Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,7 +10,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 439
+          "ms": 216
         }
       ],
       "api": [],
@@ -121,19 +121,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 475
+          "ms": 143
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 221
+          "ms": 764
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 152
+          "ms": 636
         }
       ],
       "findings": [
@@ -247,7 +247,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 445
+          "ms": 147
         }
       ],
       "api": [],
@@ -267,7 +267,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 13일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 14일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -350,24 +350,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 257
+          "ms": 181
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 301
+          "ms": 121
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 131
+          "ms": 39
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 217,
+          "ms": 114,
           "asOf": "2026-11-23"
         }
       ],
@@ -387,7 +387,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 12일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 13일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -481,7 +481,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 404
+          "ms": 422
         }
       ],
       "api": [],
@@ -621,17 +621,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 417
+          "ms": 203
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 240
+          "ms": 227
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 252
+          "ms": 79
         }
       ],
       "api": [],
@@ -713,101 +713,12 @@
       "id": "sajanghaebom",
       "name": "사장해봄 (저가커피 창업 생존 시뮬레이터)",
       "url": "https://sajanghaebom.vercel.app",
-      "status": "active",
-      "pages": [
-        {
-          "path": "/",
-          "status": 200,
-          "ms": 445
-        }
-      ],
+      "status": "retired",
+      "pages": [],
       "api": [],
-      "findings": [
-        {
-          "level": "warn",
-          "check": "analytics-off",
-          "msg": "Vercel Web Analytics가 꺼져 있음 (스크립트 404) → 방문자 수가 0으로 쌓이는 중",
-          "fix": "Analytics 탭에서 Enable 확인 → 켜져 있으면 프로덕션 재배포(vercel --prod) 후 /_vercel/insights/script.js가 열리는지 확인 (Enable 전에 배포된 버전은 계속 404)"
-        },
-        {
-          "level": "warn",
-          "check": "og-image",
-          "msg": "링크 미리보기 이미지(og:image)가 없음 → 카톡·Threads에 공유하면 글자만 보임",
-          "fix": "1200×630 이미지를 만들어 <meta property=\"og:image\" content=\"https://…/og.png\"> 추가"
-        },
-        {
-          "level": "warn",
-          "check": "policy",
-          "msg": "Vercel Hobby(비상업 전용)에서 수익 모델 'paid' 운영 중 → 프로젝트 정지 위험",
-          "fix": "Cloudflare Pages(무료, 상업 이용 가능)로 이전"
-        },
-        {
-          "level": "info",
-          "check": "no-repo",
-          "msg": "GitHub 리포 없음 → 코드 백업·피드백 이슈 수집이 안 됨"
-        }
-      ],
-      "verdict": {
-        "bucket": "update",
-        "reason": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
-      },
-      "trend": {
-        "dir": "unknown",
-        "label": "숫자 없음",
-        "latest": null
-      },
-      "portals": [],
-      "launch": [
-        {
-          "step": "deploy",
-          "label": "배포",
-          "done": true,
-          "auto": true,
-          "how": "배포 후 services.json에 url 등록"
-        },
-        {
-          "step": "analytics",
-          "label": "방문자 측정",
-          "done": false,
-          "auto": true,
-          "how": "Analytics Enable 후 프로덕션 재배포"
-        },
-        {
-          "step": "preview",
-          "label": "링크 미리보기",
-          "done": false,
-          "auto": true,
-          "how": "1200×630 og:image 추가"
-        },
-        {
-          "step": "search",
-          "label": "검색 등록",
-          "done": null,
-          "auto": false,
-          "how": "필요 없으면 그대로 두기 (해당 없음)"
-        },
-        {
-          "step": "promote",
-          "label": "홍보·포털 올리기",
-          "done": false,
-          "auto": false,
-          "how": "홍보했으면 services.json \"launch\": { \"promoted\": \"날짜 채널\" }"
-        },
-        {
-          "step": "review",
-          "label": "첫 주 숫자 확인",
-          "done": false,
-          "auto": false,
-          "how": "배포 7일 뒤 방문자·유입 확인 → \"launch\": { \"reviewed\": \"날짜 한 줄 판정\" }"
-        }
-      ],
-      "state": "warn",
-      "next": {
-        "level": "info",
-        "msg": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
-      }
+      "findings": [],
+      "state": "retired",
+      "next": null
     },
     {
       "id": "lattemap",
@@ -818,7 +729,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 99
+          "ms": 151
         }
       ],
       "api": [],
