@@ -308,7 +308,7 @@
       "id": "sajanghaebom",
       "name": "사장해봄 (저가커피 창업 생존 시뮬레이터)",
       "deployed": "2026-12-05",
-      "status": "active",
+      "status": "retired",
       "url": "https://sajanghaebom.vercel.app",
       "pages": [
         "/"
@@ -316,7 +316,8 @@
       "repo": null,
       "ga": null,
       "money": "paid",
-      "payer": "매물을 보고 있는 저가커피 예비 창업자 (계약 전 협상 리포트 39,000원)"
+      "payer": "매물을 보고 있는 저가커피 예비 창업자 (계약 전 협상 리포트 39,000원)",
+      "note": "2026-12-06 접음·Vercel 프로젝트 삭제 완료: 진입장벽(매물 보유 예비 창업자 대상)이 너무 높다고 판단"
     },
     {
       "id": "lattemap",
