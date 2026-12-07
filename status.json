@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T07:33:54.018Z",
+  "checkedAt": "2026-12-07T08:12:34.366Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,7 +10,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 216
+          "ms": 258
         }
       ],
       "api": [],
@@ -22,15 +22,15 @@
       },
       "trend": {
         "dir": "down",
-        "label": "주 5명 ↓ (2026-11-27 9명 대비 -44%)",
-        "latest": 5,
-        "date": "2026-11-30"
+        "label": "주 1명 ↓ (2026-11-30 5명 대비 -80%)",
+        "latest": 1,
+        "date": "2026-12-07"
       },
       "metrics": {
-        "date": "2026-11-30",
-        "visitors7d": 5,
+        "date": "2026-12-07",
+        "visitors7d": 1,
         "revenue": 0,
-        "note": "대기명단 폼 누적 응답 2건 (11/18 이후)"
+        "note": "Vercel 7일 방문 1"
       },
       "panel": {
         "date": "2026-11-30",
@@ -121,19 +121,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 143
+          "ms": 250
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 764
+          "ms": 812
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 636
+          "ms": 719
         }
       ],
       "findings": [
@@ -151,15 +151,15 @@
       },
       "trend": {
         "dir": "down",
-        "label": "주 16명 ↓ (2026-11-27 32명 대비 -50%)",
-        "latest": 16,
-        "date": "2026-11-30"
+        "label": "주 7명 ↓ (2026-11-30 16명 대비 -56%)",
+        "latest": 7,
+        "date": "2026-12-07"
       },
       "metrics": {
-        "date": "2026-11-30",
-        "visitors7d": 16,
+        "date": "2026-12-07",
+        "visitors7d": 7,
         "revenue": 0,
-        "note": "커피 버튼 클릭 11회, 실제 후원은 미확인"
+        "note": "Vercel 7일 방문 7"
       },
       "panel": {
         "date": "2026-11-30",
@@ -247,7 +247,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 147
+          "ms": 156
         }
       ],
       "api": [],
@@ -267,7 +267,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 14일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 15일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -350,24 +350,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 181
+          "ms": 156
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 121
+          "ms": 40
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 39
+          "ms": 42
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 114,
+          "ms": 165,
           "asOf": "2026-11-23"
         }
       ],
@@ -387,26 +387,26 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 13일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 14일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
-        "bucket": "update",
-        "reason": "매출 0 · 주 방문 4명 (유예 2026-12-07까지)",
-        "fix": "2026-12-07까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+        "bucket": "retire",
+        "reason": "배포 14일 · 주 방문 11명 · 매출 0",
+        "fix": "추가 작업 중단"
       },
       "trend": {
-        "dir": "new",
-        "label": "주 4명 (비교 기록 없음)",
-        "latest": 4,
-        "date": "2026-11-30"
+        "dir": "up",
+        "label": "주 11명 ↑ (2026-11-30 4명 대비 +175%)",
+        "latest": 11,
+        "date": "2026-12-07"
       },
       "metrics": {
-        "date": "2026-11-30",
-        "visitors7d": 4,
+        "date": "2026-12-07",
+        "visitors7d": 11,
         "revenue": 0,
-        "note": "GA 7일 활성 사용자 4(서울 3·네덜란드 1), 유입 direct·aitntnews·Threads 각 1, Reddit 0, 주요 이벤트(제휴 클릭) 측정 없음"
+        "note": "GA 7일 사용자 11(한국 7), 세션 17, Reddit 유입 0, 제휴 클릭 측정 없음"
       },
       "panel": {
         "date": "2026-11-30",
@@ -467,9 +467,9 @@
       ],
       "state": "warn",
       "next": {
-        "level": "info",
-        "msg": "매출 0 · 주 방문 4명 (유예 2026-12-07까지)",
-        "fix": "2026-12-07까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+        "level": "warn",
+        "msg": "배포 14일 · 주 방문 11명 · 매출 0",
+        "fix": "추가 작업 중단"
       }
     },
     {
@@ -481,7 +481,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 422
+          "ms": 170
         }
       ],
       "api": [],
@@ -500,14 +500,15 @@
       },
       "trend": {
         "dir": "down",
-        "label": "주 12명 ↓ (2026-11-27 14명 대비 -14%)",
-        "latest": 12,
-        "date": "2026-11-30"
+        "label": "주 0명 ↓ (2026-11-30 12명 대비 -100%)",
+        "latest": 0,
+        "date": "2026-12-07"
       },
       "metrics": {
-        "date": "2026-11-30",
-        "visitors7d": 12,
-        "revenue": 0
+        "date": "2026-12-07",
+        "visitors7d": 0,
+        "revenue": 0,
+        "note": "Vercel 7일 방문 0 — 측정 끊김 가능성 있음"
       },
       "panel": {
         "date": "2026-11-30",
@@ -588,10 +589,10 @@
         "latest": null
       },
       "metrics": {
-        "date": "2026-12-03",
+        "date": "2026-12-07",
         "users": 742,
         "revenue": 0,
-        "note": "게시 3일, 폼 기록 view·click·signup 0건 (테스트 응답 1건 제외)"
+        "note": "게시 7일, 폼 기록 view·click·signup 0건 (테스트 1건 제외)"
       },
       "panel": {
         "date": "2026-11-30",
@@ -621,17 +622,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 203
+          "ms": 158
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 227
+          "ms": 96
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 79
+          "ms": 36
         }
       ],
       "api": [],
@@ -649,9 +650,16 @@
         "fix": null
       },
       "trend": {
-        "dir": "unknown",
-        "label": "숫자 없음",
-        "latest": null
+        "dir": "new",
+        "label": "주 12명 (비교 기록 없음)",
+        "latest": 12,
+        "date": "2026-12-07"
+      },
+      "metrics": {
+        "date": "2026-12-07",
+        "visitors7d": 12,
+        "revenue": 0,
+        "note": "Vercel 7일 방문 12, /notify 4"
       },
       "portals": [],
       "repo": {
@@ -729,7 +737,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 151
+          "ms": 302
         }
       ],
       "api": [],
@@ -748,13 +756,20 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
+        "reason": "매출 0 · 주 방문 29명 (유예 2026-12-19까지)",
+        "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
       },
       "trend": {
-        "dir": "unknown",
-        "label": "숫자 없음",
-        "latest": null
+        "dir": "new",
+        "label": "주 29명 (비교 기록 없음)",
+        "latest": 29,
+        "date": "2026-12-07"
+      },
+      "metrics": {
+        "date": "2026-12-07",
+        "visitors7d": 29,
+        "revenue": 0,
+        "note": "Vercel 7일 방문 29, 조회 90, 인스타 유입 5"
       },
       "portals": [],
       "launch": [
@@ -804,8 +819,8 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
+        "msg": "매출 0 · 주 방문 29명 (유예 2026-12-19까지)",
+        "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
       }
     }
   ]
