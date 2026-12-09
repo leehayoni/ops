@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T10:56:11.104Z",
+  "checkedAt": "2026-12-09T11:23:11.444Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -10,7 +10,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 203
+          "ms": 273
         }
       ],
       "api": [],
@@ -21,16 +21,16 @@
         "fix": null
       },
       "trend": {
-        "dir": "down",
-        "label": "주 0명 ↓ (2026-12-07 1명 대비 -100%)",
-        "latest": 0,
-        "date": "2026-12-08"
+        "dir": "up",
+        "label": "주 2명 ↑ (2026-12-08 0명 대비 2)",
+        "latest": 2,
+        "date": "2026-12-09"
       },
       "metrics": {
-        "date": "2026-12-08",
-        "visitors7d": 0,
+        "date": "2026-12-09",
+        "visitors7d": 2,
         "revenue": 0,
-        "note": "Vercel 7일 방문 0"
+        "note": "Vercel 7일 방문 2"
       },
       "panel": {
         "date": "2026-11-30",
@@ -121,19 +121,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 54
+          "ms": 205
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 697
+          "ms": 713
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 678
+          "ms": 619
         }
       ],
       "findings": [
@@ -151,15 +151,15 @@
       },
       "trend": {
         "dir": "down",
-        "label": "주 6명 ↓ (2026-12-07 7명 대비 -14%)",
-        "latest": 6,
-        "date": "2026-12-08"
+        "label": "주 5명 ↓ (2026-12-08 6명 대비 -17%)",
+        "latest": 5,
+        "date": "2026-12-09"
       },
       "metrics": {
-        "date": "2026-12-08",
-        "visitors7d": 6,
+        "date": "2026-12-09",
+        "visitors7d": 5,
         "revenue": 0,
-        "note": "Vercel 7일 방문 6"
+        "note": "Vercel 7일 방문 5"
       },
       "panel": {
         "date": "2026-11-30",
@@ -247,7 +247,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 91
+          "ms": 234
         }
       ],
       "api": [],
@@ -267,7 +267,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 16일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 17일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -350,24 +350,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 209
+          "ms": 91
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 119
+          "ms": 33
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 21
+          "ms": 23
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 109,
+          "ms": 152,
           "asOf": "2026-11-23"
         }
       ],
@@ -387,26 +387,26 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 15일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 16일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 15일 · 주 방문 11명 · 매출 0",
+        "reason": "배포 16일 · 주 방문 8명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
-        "dir": "up",
-        "label": "주 11명 ↑ (2026-11-30 4명 대비 +175%)",
-        "latest": 11,
-        "date": "2026-12-07"
+        "dir": "down",
+        "label": "주 8명 ↓ (2026-12-07 11명 대비 -27%)",
+        "latest": 8,
+        "date": "2026-12-09"
       },
       "metrics": {
-        "date": "2026-12-07",
-        "visitors7d": 11,
+        "date": "2026-12-09",
+        "visitors7d": 8,
         "revenue": 0,
-        "note": "GA 7일 사용자 11(한국 7), 세션 17, Reddit 유입 0, 제휴 클릭 측정 없음"
+        "note": "GA 7일 사용자 8"
       },
       "panel": {
         "date": "2026-11-30",
@@ -468,7 +468,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 15일 · 주 방문 11명 · 매출 0",
+        "msg": "배포 16일 · 주 방문 8명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -481,7 +481,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 203
+          "ms": 248
         }
       ],
       "api": [],
@@ -500,15 +500,15 @@
       },
       "trend": {
         "dir": "flat",
-        "label": "주 0명 → (2026-12-07 0명 대비 0)",
+        "label": "주 0명 → (2026-12-08 0명 대비 0)",
         "latest": 0,
-        "date": "2026-12-08"
+        "date": "2026-12-09"
       },
       "metrics": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "visitors7d": 0,
         "revenue": 0,
-        "note": "Vercel 7일 방문 0 — 측정 끊김 가능성"
+        "note": "Vercel 7일 방문 0"
       },
       "panel": {
         "date": "2026-11-30",
@@ -589,10 +589,10 @@
         "latest": null
       },
       "metrics": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "users": 742,
         "revenue": 0,
-        "note": "게시 8일, 폼 기록 0건 (테스트 1건 제외) — 측정 확인 필요"
+        "note": "게시 9일, 폼 기록 0건 — 측정 확인 안 됨"
       },
       "panel": {
         "date": "2026-11-30",
@@ -622,17 +622,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 371
+          "ms": 342
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 241
+          "ms": 122
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 108
+          "ms": 72
         }
       ],
       "api": [],
@@ -651,15 +651,15 @@
       },
       "trend": {
         "dir": "up",
-        "label": "주 24명 ↑ (2026-12-07 12명 대비 +100%)",
-        "latest": 24,
-        "date": "2026-12-08"
+        "label": "주 29명 ↑ (2026-12-08 24명 대비 +21%)",
+        "latest": 29,
+        "date": "2026-12-09"
       },
       "metrics": {
-        "date": "2026-12-08",
-        "visitors7d": 24,
+        "date": "2026-12-09",
+        "visitors7d": 29,
         "revenue": 0,
-        "note": "Vercel 7일 방문 24, 조회 154"
+        "note": "Vercel 7일 방문 29, /notify 4명, 인스타 유입 14"
       },
       "portals": [],
       "repo": {
@@ -731,13 +731,13 @@
     {
       "id": "lattemap",
       "name": "라떼맵 (상일·강일·미사 개인카페 라떼 가격)",
-      "url": "https://lattemap.vercel.app",
+      "url": "https://lattemap.netlify.app",
       "status": "active",
       "pages": [
         {
           "path": "/",
           "status": 200,
-          "ms": 202
+          "ms": 411
         }
       ],
       "api": [],
@@ -747,12 +747,6 @@
           "check": "no-analytics",
           "msg": "방문자 측정 도구가 없음 → 이 서비스는 판정할 숫자가 안 쌓임",
           "fix": "Vercel이면 Analytics 탭에서 Enable 후 index.html에 스크립트 추가, Cloudflare면 Web Analytics 켜기"
-        },
-        {
-          "level": "warn",
-          "check": "policy",
-          "msg": "Vercel Hobby(비상업 전용)에서 수익 모델 'ads' 운영 중 → 프로젝트 정지 위험",
-          "fix": "Cloudflare Pages(무료, 상업 이용 가능)로 이전"
         },
         {
           "level": "info",
