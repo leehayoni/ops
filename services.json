@@ -71,7 +71,7 @@
       "status": "retired",
       "url": "https://menu-photo-shop.arkly-onoff.workers.dev",
       "repo": "leehayoni/menu-photo-shop",
-      "note": "2026-11-22 접음. 2026-12-11 GitHub 리포·로컬 폴더 삭제 (Cloudflare Worker 삭제 대기)"
+      "note": "2026-11-22 접음. 2026-12-11 GitHub 리포·로컬 폴더·Cloudflare Worker 모두 삭제"
     },
     {
       "id": "forklift-run",
