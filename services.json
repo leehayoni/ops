@@ -11,7 +11,7 @@
       "name": "부모님 돌봄지도",
       "day": 1,
       "deployed": "2026-11-18",
-      "status": "active",
+      "status": "retired",
       "url": "https://dolbom-map-beta.vercel.app",
       "pages": [
         "/"
@@ -60,7 +60,8 @@
           "date": "2026-12-09",
           "visitors7d": 2
         }
-      ]
+      ],
+      "note": "2026-12-10 접음: Vercel 프로젝트·로컬 폴더·GitHub 리포 삭제"
     },
     {
       "id": "menu-photo-shop",
@@ -70,7 +71,7 @@
       "status": "retired",
       "url": "https://menu-photo-shop.arkly-onoff.workers.dev",
       "repo": "leehayoni/menu-photo-shop",
-      "note": "2026-11-22 접기로 결정"
+      "note": "2026-11-22 접음. 2026-12-11 GitHub 리포·로컬 폴더 삭제 (Cloudflare Worker 삭제 대기)"
     },
     {
       "id": "forklift-run",
@@ -155,7 +156,7 @@
       "name": "김장 셈법",
       "day": 5,
       "deployed": "2026-11-22",
-      "status": "active",
+      "status": "retired",
       "url": "https://kimjang-zeta.vercel.app",
       "pages": [
         "/"
@@ -175,7 +176,8 @@
         "bucket": "retire",
         "date": "2026-12-03",
         "reason": "시즌 서비스, 12/31 종료"
-      }
+      },
+      "note": "2026-12-10 접음: Vercel 프로젝트·로컬 폴더 삭제"
     },
     {
       "id": "goleu",
