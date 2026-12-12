@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T15:07:09.551Z",
+  "checkedAt": "2026-12-12T14:49:03.428Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 195
+          "ms": 121
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 856
+          "ms": 672
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 645
+          "ms": 566
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 141
+          "ms": 37
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 41
+          "ms": 8
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 32
+          "ms": 8
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 211,
+          "ms": 96,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,13 +206,13 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 18일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 19일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 18일 · 주 방문 5명 · 매출 0",
+        "reason": "배포 19일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -287,7 +287,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 18일 · 주 방문 5명 · 매출 0",
+        "msg": "배포 19일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 238
+          "ms": 43
         }
       ],
       "api": [],
@@ -441,17 +441,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 357
+          "ms": 178
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 437
+          "ms": 45
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 172
+          "ms": 65
         }
       ],
       "api": [],
@@ -465,7 +465,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 7일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 8일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -562,7 +562,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 512
+          "ms": 350
         }
       ],
       "api": [],
@@ -572,6 +572,12 @@
           "check": "no-analytics",
           "msg": "방문자 측정 도구가 없음 → 이 서비스는 판정할 숫자가 안 쌓임",
           "fix": "Vercel이면 Analytics 탭에서 Enable 후 index.html에 스크립트 추가, Cloudflare면 Web Analytics 켜기"
+        },
+        {
+          "level": "warn",
+          "check": "launch-review",
+          "msg": "배포 7일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
           "level": "info",
