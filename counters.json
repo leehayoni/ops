@@ -1,0 +1,8 @@
+{
+  "_설명": "방문 수를 자동으로 세는 서비스. counts.mjs가 점검 직전에 읽어 services.json 값 위에 덮어씁니다(파일은 바꾸지 않음). since = 측정이 확인된 첫날.",
+  "lattemap": {
+    "url": "https://lattemap.arkly-onoff.workers.dev",
+    "goatcounter": "arkly",
+    "since": "2026-12-15"
+  }
+}
