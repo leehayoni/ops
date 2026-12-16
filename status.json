@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T03:31:14.918Z",
+  "checkedAt": "2026-12-16T17:13:38.706Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 188
+          "ms": 279
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 700
+          "ms": 755
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 672
+          "ms": 813
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 170
+          "ms": 230
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 17
+          "ms": 144
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 11
+          "ms": 29
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 98,
+          "ms": 185,
           "asOf": "2026-11-23"
         }
       ],
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 101
+          "ms": 295
         }
       ],
       "api": [],
@@ -445,17 +445,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 211
+          "ms": 152
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 60
+          "ms": 194
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 59
+          "ms": 114
         }
       ],
       "api": [],
@@ -494,7 +494,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-16T03:11:09Z",
+        "lastCommit": "2026-12-16T07:23:43Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -566,7 +566,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 116
+          "ms": 206
         }
       ],
       "api": [],
@@ -591,20 +591,20 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "매출 0 · 주 방문 122명 (유예 2026-12-19까지)",
+        "reason": "매출 0 · 주 방문 142명 (유예 2026-12-19까지)",
         "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
       },
       "trend": {
         "dir": "new",
-        "label": "주 122명 (비교 기록 없음)",
-        "latest": 122,
-        "date": "2026-12-16"
+        "label": "주 142명 (비교 기록 없음)",
+        "latest": 142,
+        "date": "2026-12-17"
       },
       "metrics": {
-        "date": "2026-12-16",
-        "visitors7d": 122,
+        "date": "2026-12-17",
+        "visitors7d": 142,
         "revenue": 0,
-        "note": "GoatCounter 7일 방문 122 (2026-12-15부터 측정)"
+        "note": "GoatCounter 7일 방문 142 (2026-12-15부터 측정)"
       },
       "portals": [],
       "launch": [
@@ -654,7 +654,7 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "매출 0 · 주 방문 122명 (유예 2026-12-19까지)",
+        "msg": "매출 0 · 주 방문 142명 (유예 2026-12-19까지)",
         "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
       }
     }
