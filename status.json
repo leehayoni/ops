@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T00:34:15.156Z",
+  "checkedAt": "2026-12-18T09:34:51.225Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 372
+          "ms": 88
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 792
+          "ms": 708
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 677
+          "ms": 610
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 164
+          "ms": 39
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 38
+          "ms": 6
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 45
+          "ms": 9
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 192,
+          "ms": 71,
           "asOf": "2026-11-23"
         }
       ],
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 296
+          "ms": 36
         }
       ],
       "api": [],
@@ -439,32 +439,32 @@
     {
       "id": "haylab",
       "name": "HAYLAB (모션 토큰·디자인 시스템 팩)",
-      "url": "https://haylabsite.vercel.app",
+      "url": "https://haymotionlab.com",
       "status": "active",
       "pages": [
         {
           "path": "/",
           "status": 200,
-          "ms": 147
+          "ms": 71
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 230
+          "ms": 68
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 140
+          "ms": 80
         }
       ],
       "api": [],
       "findings": [
         {
           "level": "warn",
-          "check": "policy",
-          "msg": "Vercel Hobby(비상업 전용)에서 수익 모델 'paid' 운영 중 → 프로젝트 정지 위험",
-          "fix": "Cloudflare Pages(무료, 상업 이용 가능)로 이전"
+          "check": "analytics-off",
+          "msg": "Vercel Web Analytics가 꺼져 있음 (스크립트 404) → 방문자 수가 0으로 쌓이는 중",
+          "fix": "Analytics 탭에서 Enable 확인 → 켜져 있으면 프로덕션 재배포(vercel --prod) 후 /_vercel/insights/script.js가 열리는지 확인 (Enable 전에 배포된 버전은 계속 404)"
         },
         {
           "level": "warn",
@@ -494,7 +494,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-17T03:05:10Z",
+        "lastCommit": "2026-12-18T05:28:53Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -510,7 +510,7 @@
         {
           "step": "analytics",
           "label": "방문자 측정",
-          "done": true,
+          "done": false,
           "auto": true,
           "how": "Analytics Enable 후 프로덕션 재배포"
         },
@@ -566,7 +566,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 169
+          "ms": 60
         }
       ],
       "api": [],
