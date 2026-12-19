@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T21:58:32.270Z",
+  "checkedAt": "2026-12-19T05:10:32.828Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 188
+          "ms": 191
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 612
+          "ms": 704
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 608
+          "ms": 587
         }
       ],
       "findings": [
@@ -169,17 +169,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 108
+          "ms": 112
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 20
+          "ms": 13
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 10
+          "ms": 26
         }
       ],
       "api": [
@@ -206,13 +206,13 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 25일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 26일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 25일 · 주 방문 5명 · 매출 0",
+        "reason": "배포 26일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -287,7 +287,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 25일 · 주 방문 5명 · 매출 0",
+        "msg": "배포 26일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 128
+          "ms": 107
         }
       ],
       "api": [],
@@ -445,17 +445,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 116
+          "ms": 108
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 66
+          "ms": 37
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 90
+          "ms": 39
         }
       ],
       "api": [],
@@ -469,14 +469,14 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 14일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 15일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
-        "bucket": "keep",
-        "reason": "웨이트리스트 검증 진행 중 · 2026-12-18 판정 (목표 웨이트리스트 30명 이상이면 유료 출시)",
-        "fix": null
+        "bucket": "update",
+        "reason": "웨이트리스트 검증 판정일(2026-12-18) 지남",
+        "fix": "/notify/ 신청 → Google Sheets(Apps Script) 확인 → test.result 기록, 목표 미달이면 decision: retire"
       },
       "trend": {
         "dir": "up",
@@ -544,7 +544,11 @@
         }
       ],
       "state": "warn",
-      "next": null
+      "next": {
+        "level": "info",
+        "msg": "웨이트리스트 검증 판정일(2026-12-18) 지남",
+        "fix": "/notify/ 신청 → Google Sheets(Apps Script) 확인 → test.result 기록, 목표 미달이면 decision: retire"
+      }
     },
     {
       "id": "sajanghaebom",
@@ -566,7 +570,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 115
+          "ms": 134
         }
       ],
       "api": [],
@@ -580,7 +584,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 13일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 14일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -591,8 +595,8 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "매출 0 · 주 방문 132명 (유예 2026-12-19까지)",
-        "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+        "reason": "매출 0 · 주 방문 132명",
+        "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       },
       "trend": {
         "dir": "new",
@@ -654,8 +658,8 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "매출 0 · 주 방문 132명 (유예 2026-12-19까지)",
-        "fix": "2026-12-19까지 주 방문 30명 넘기기, 못 넘기면 제거예정으로 자동 전환"
+        "msg": "매출 0 · 주 방문 132명",
+        "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       }
     }
   ]
