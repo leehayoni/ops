@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T15:17:09.628Z",
+  "checkedAt": "2026-12-21T22:40:21.195Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 372
+          "ms": 439
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 906
+          "ms": 871
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 852
+          "ms": 637
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 380
+          "ms": 448
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 270
+          "ms": 287
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 132
+          "ms": 326
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 211,
+          "ms": 154,
           "asOf": "2026-11-23"
         }
       ],
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 373
+          "ms": 472
         }
       ],
       "api": [],
@@ -445,17 +445,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 125
+          "ms": 172
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 34
+          "ms": 92
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 25
+          "ms": 46
         }
       ],
       "api": [],
@@ -570,7 +570,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 86
+          "ms": 150
         }
       ],
       "api": [],
