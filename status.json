@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T22:40:21.195Z",
+  "checkedAt": "2026-12-22T06:43:50.063Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 439
+          "ms": 366
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 871
+          "ms": 657
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 637
+          "ms": 666
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 448
+          "ms": 192
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 287
+          "ms": 18
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 326
+          "ms": 212
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 154,
+          "ms": 74,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,13 +206,13 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 28일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 29일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 28일 · 주 방문 5명 · 매출 0",
+        "reason": "배포 29일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -287,7 +287,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 28일 · 주 방문 5명 · 매출 0",
+        "msg": "배포 29일 · 주 방문 5명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -300,7 +300,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 472
+          "ms": 73
         }
       ],
       "api": [],
@@ -445,17 +445,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 172
+          "ms": 188
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 92
+          "ms": 39
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 46
+          "ms": 78
         }
       ],
       "api": [],
@@ -469,7 +469,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 17일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 18일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -494,7 +494,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-18T05:28:53Z",
+        "lastCommit": "2026-12-22T05:46:26Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -570,7 +570,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 150
+          "ms": 224
         }
       ],
       "api": [],
@@ -584,7 +584,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 16일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 17일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -595,20 +595,20 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "매출 0 · 주 방문 64명",
+        "reason": "매출 0 · 주 방문 70명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       },
       "trend": {
         "dir": "new",
-        "label": "주 64명 (비교 기록 없음)",
-        "latest": 64,
+        "label": "주 70명 (비교 기록 없음)",
+        "latest": 70,
         "date": "2026-12-22"
       },
       "metrics": {
         "date": "2026-12-22",
-        "visitors7d": 64,
+        "visitors7d": 70,
         "revenue": 0,
-        "note": "GoatCounter 7일 방문 64"
+        "note": "GoatCounter 7일 방문 70"
       },
       "portals": [],
       "launch": [
@@ -658,7 +658,7 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "매출 0 · 주 방문 64명",
+        "msg": "매출 0 · 주 방문 70명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       }
     }
