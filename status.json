@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T18:43:51.127Z",
+  "checkedAt": "2026-12-25T01:20:02.114Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 185
+          "ms": 123
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 765
+          "ms": 689
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 651
+          "ms": 632
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 231
+          "ms": 47
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 32
+          "ms": 9
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 30
+          "ms": 21
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 122,
+          "ms": 114,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,19 +206,19 @@
         {
           "level": "warn",
           "check": "stale-data",
-          "msg": "가격 데이터 기준일 2026-11-23 (31일 지남) → 가격 재확인 필요"
+          "msg": "가격 데이터 기준일 2026-11-23 (32일 지남) → 가격 재확인 필요"
         },
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 31일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 32일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
       "verdict": {
-        "bucket": "retire",
-        "reason": "배포 31일 · 주 방문 5명 · 매출 0",
-        "fix": "추가 작업 중단"
+        "bucket": "update",
+        "reason": "최근 숫자 기록 없음",
+        "fix": "7일 방문자·매출을 services.json metrics에 기록"
       },
       "trend": {
         "dir": "down",
@@ -291,9 +291,9 @@
       ],
       "state": "warn",
       "next": {
-        "level": "warn",
-        "msg": "배포 31일 · 주 방문 5명 · 매출 0",
-        "fix": "추가 작업 중단"
+        "level": "info",
+        "msg": "최근 숫자 기록 없음",
+        "fix": "7일 방문자·매출을 services.json metrics에 기록"
       }
     },
     {
@@ -305,7 +305,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 133
+          "ms": 53
         }
       ],
       "api": [],
@@ -450,17 +450,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 154
+          "ms": 142
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 113
+          "ms": 92
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 89
+          "ms": 90
         }
       ],
       "api": [],
@@ -474,7 +474,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 20일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 21일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -575,7 +575,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 204
+          "ms": 160
         }
       ],
       "api": [],
@@ -589,7 +589,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 19일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 20일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -600,7 +600,7 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 19일 · 주 방문 25명 · 매출 0",
+        "reason": "배포 20일 · 주 방문 25명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -663,7 +663,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 19일 · 주 방문 25명 · 매출 0",
+        "msg": "배포 20일 · 주 방문 25명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     }
