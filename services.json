@@ -124,9 +124,9 @@
         "result": "가상 손님 20명 중 후원 0, \"웹게임엔 돈 안 낸다\" 15명"
       },
       "decision": {
-        "bucket": "retire",
-        "date": "2026-12-03",
-        "reason": "2차 평가: 패널 후원 0/20, CrazyGames 반려, 주 방문 16"
+        "bucket": "keep",
+        "date": "2026-12-15",
+        "reason": "수익 목적 아님 — 본인이 하는 재미로 유지 (수익화 판정 제외)"
       },
       "metricsHistory": [
         {
@@ -214,10 +214,10 @@
       },
       "payer": "AI 빌더 (제휴 링크 수수료)",
       "metrics": {
-        "date": "2026-12-10",
-        "visitors7d": 5,
+        "date": "2026-12-29",
+        "visitors7d": 0,
         "revenue": 0,
-        "note": "GA 7일 사용자 5"
+        "note": "GA 12/22~28 데이터 없음"
       },
       "panel": {
         "date": "2026-11-30",
@@ -235,8 +235,17 @@
         {
           "date": "2026-12-09",
           "visitors7d": 8
+        },
+        {
+          "date": "2026-12-10",
+          "visitors7d": 5
         }
-      ]
+      ],
+      "decision": {
+        "bucket": "retire",
+        "date": "2026-12-29",
+        "reason": "주 방문 11→8→5→0, 매출 0"
+      }
     },
     {
       "id": "mulgil",
@@ -267,9 +276,9 @@
         "result": "가상 손님 20명 중 플레이 10·결제 0, 일부 \"텀블벅·스팀이면 낸다\""
       },
       "decision": {
-        "bucket": "retire",
-        "date": "2026-12-03",
-        "reason": "2차 평가: 결제 의향 신호(텀블벅·스팀)는 있으나 주 방문 12명, 손님 요구가 수십 시간 제작이라 보류 — 유입 생기면 재검토"
+        "bucket": "keep",
+        "date": "2026-12-15",
+        "reason": "수익 목적 아님 — 본인이 하는 재미로 유지 (수익화 판정 제외)"
       },
       "metricsHistory": [
         {
@@ -298,7 +307,7 @@
       "id": "dsai-free",
       "name": "Design System AI (피그마 플러그인)",
       "kind": "figma-plugin",
-      "status": "active",
+      "status": "retired",
       "url": "https://www.figma.com/community/plugin/1518864076543910996",
       "repo": null,
       "money": "paid",
@@ -319,7 +328,8 @@
       "panel": {
         "date": "2026-11-30",
         "result": "가상 손님 20명 중 구매 0 ($19 기준), 수용 가격 $3~15"
-      }
+      },
+      "note": "2026-12-15 접음: 본인도 Figma를 열지 않고, 디자인팀 외 Figma 사용이 줄어드는 흐름"
     },
     {
       "id": "dsai-auditor",
@@ -363,7 +373,8 @@
         "start": "2026-12-04",
         "days": 14,
         "goal": "웨이트리스트 30명 이상이면 유료 출시",
-        "data": "/notify/ 신청 → Google Sheets(Apps Script)"
+        "data": "/notify/ 신청 → Google Sheets(Apps Script)",
+        "result": "웨이트리스트 미달 — 12/15 플랜·가격 내리고 비즈니스 모델 재설계"
       },
       "launch": {
         "promoted": "2026-12-04 Instagram·Threads 쇼케이스 릴스"
@@ -387,7 +398,12 @@
           "date": "2026-12-09",
           "visitors7d": 29
         }
-      ]
+      ],
+      "decision": {
+        "bucket": "update",
+        "date": "2026-12-29",
+        "reason": "가격 내림, 릴스로 팔로워 쌓는 중. 돈 받는 장치 없음"
+      }
     },
     {
       "id": "sajanghaebom",
@@ -417,7 +433,7 @@
       "ga": null,
       "money": "ads",
       "payer": "애드센스 광고 (검색 유입 방문자)",
-      "note": "애드센스에만 집중. 2026-12-09 Netlify로 이전(무료 플랜 광고 허용), 서치콘솔·네이버 등록 완료",
+      "note": "Netlify, 측정은 GoatCounter(봇이 못 읽음). 애드센스 목표",
       "metrics": {
         "date": "2026-12-08",
         "visitors7d": 43,
@@ -430,6 +446,19 @@
           "visitors7d": 29
         }
       ]
+    },
+    {
+      "id": "closeness",
+      "name": "클로즈니스 (팬덤 IP 메시지 앱 데모)",
+      "deployed": "2026-12-12",
+      "status": "active",
+      "url": "https://official-closeness.vercel.app",
+      "pages": [
+        "/"
+      ],
+      "repo": null,
+      "money": "none",
+      "payer": null
     }
   ]
 }
