@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T07:04:57.677Z",
+  "checkedAt": "2026-12-29T17:15:21.512Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 197
+          "ms": 191
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 753
+          "ms": 658
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 626
+          "ms": 544
         }
       ],
       "findings": [
@@ -56,8 +56,8 @@
         }
       ],
       "verdict": {
-        "bucket": "retire",
-        "reason": "2차 평가: 패널 후원 0/20, CrazyGames 반려, 주 방문 16 (직접 결정 2026-12-03)",
+        "bucket": "keep",
+        "reason": "수익 목적 아님 — 본인이 하는 재미로 유지 (수익화 판정 제외) (직접 결정 2026-12-15)",
         "fix": null
       },
       "trend": {
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 247
+          "ms": 82
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 104
+          "ms": 12
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 40
+          "ms": 15
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 126,
+          "ms": 159,
           "asOf": "2026-11-23"
         }
       ],
@@ -216,21 +216,21 @@
         }
       ],
       "verdict": {
-        "bucket": "update",
-        "reason": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
+        "bucket": "retire",
+        "reason": "주 방문 11→8→5→0, 매출 0 (직접 결정 2026-12-29)",
+        "fix": null
       },
       "trend": {
         "dir": "down",
-        "label": "주 5명 ↓ (2026-12-09 8명 대비 -37%)",
-        "latest": 5,
-        "date": "2026-12-10"
+        "label": "주 0명 ↓ (2026-12-10 5명 대비 -100%)",
+        "latest": 0,
+        "date": "2026-12-29"
       },
       "metrics": {
-        "date": "2026-12-10",
-        "visitors7d": 5,
+        "date": "2026-12-29",
+        "visitors7d": 0,
         "revenue": 0,
-        "note": "GA 7일 사용자 5"
+        "note": "GA 12/22~28 데이터 없음"
       },
       "panel": {
         "date": "2026-11-30",
@@ -290,11 +290,7 @@
         }
       ],
       "state": "warn",
-      "next": {
-        "level": "info",
-        "msg": "최근 숫자 기록 없음",
-        "fix": "7일 방문자·매출을 services.json metrics에 기록"
-      }
+      "next": null
     },
     {
       "id": "mulgil",
@@ -305,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 151
+          "ms": 63
         }
       ],
       "api": [],
@@ -318,8 +314,8 @@
         }
       ],
       "verdict": {
-        "bucket": "retire",
-        "reason": "2차 평가: 결제 의향 신호(텀블벅·스팀)는 있으나 주 방문 12명, 손님 요구가 수십 시간 제작이라 보류 — 유입 생기면 재검토 (직접 결정 2026-12-03)",
+        "bucket": "keep",
+        "reason": "수익 목적 아님 — 본인이 하는 재미로 유지 (수익화 판정 제외) (직접 결정 2026-12-15)",
         "fix": null
       },
       "trend": {
@@ -398,37 +394,12 @@
       "id": "dsai-free",
       "name": "Design System AI (피그마 플러그인)",
       "url": "https://www.figma.com/community/plugin/1518864076543910996",
-      "status": "active",
+      "status": "retired",
       "pages": [],
       "api": [],
       "findings": [],
-      "verdict": {
-        "bucket": "update",
-        "reason": "Pro 가짜 문 테스트 판정일(2026-12-14) 지남",
-        "fix": "구글폼 응답(forms.gle/rkPcZtJVezVY3okn7) 확인 → test.result 기록, 목표 미달이면 decision: retire"
-      },
-      "trend": {
-        "dir": "unknown",
-        "label": "숫자 없음",
-        "latest": null
-      },
-      "metrics": {
-        "date": "2026-12-10",
-        "users": 742,
-        "revenue": 0,
-        "note": "게시 10일, 폼 기록 0건 — 측정 확인 안 됨"
-      },
-      "panel": {
-        "date": "2026-11-30",
-        "result": "가상 손님 20명 중 구매 0 ($19 기준), 수용 가격 $3~15"
-      },
-      "kind": "figma-plugin",
-      "state": "ok",
-      "next": {
-        "level": "info",
-        "msg": "Pro 가짜 문 테스트 판정일(2026-12-14) 지남",
-        "fix": "구글폼 응답(forms.gle/rkPcZtJVezVY3okn7) 확인 → test.result 기록, 목표 미달이면 decision: retire"
-      }
+      "state": "retired",
+      "next": null
     },
     {
       "id": "dsai-auditor",
@@ -450,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 135
+          "ms": 143
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 64
+          "ms": 198
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 59
+          "ms": 93
         }
       ],
       "api": [],
@@ -480,8 +451,8 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "웨이트리스트 검증 판정일(2026-12-18) 지남",
-        "fix": "/notify/ 신청 → Google Sheets(Apps Script) 확인 → test.result 기록, 목표 미달이면 decision: retire"
+        "reason": "가격 내림, 릴스로 팔로워 쌓는 중. 돈 받는 장치 없음 (직접 결정 2026-12-29)",
+        "fix": null
       },
       "trend": {
         "dir": "up",
@@ -499,7 +470,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-29T06:37:11Z",
+        "lastCommit": "2026-12-29T12:15:07Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -549,11 +520,7 @@
         }
       ],
       "state": "warn",
-      "next": {
-        "level": "info",
-        "msg": "웨이트리스트 검증 판정일(2026-12-18) 지남",
-        "fix": "/notify/ 신청 → Google Sheets(Apps Script) 확인 → test.result 기록, 목표 미달이면 decision: retire"
-      }
+      "next": null
     },
     {
       "id": "sajanghaebom",
@@ -575,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 204
+          "ms": 203
         }
       ],
       "api": [],
@@ -605,12 +572,12 @@
       },
       "trend": {
         "dir": "down",
-        "label": "주 10명 ↓ (2026-12-22 70명 대비 -86%)",
+        "label": "주 10명 ↓ (2026-12-23 27명 대비 -63%)",
         "latest": 10,
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "metrics": {
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "visitors7d": 10,
         "revenue": 0,
         "note": "GoatCounter 7일 방문 10"
@@ -665,6 +632,106 @@
         "level": "warn",
         "msg": "배포 24일 · 주 방문 10명 · 매출 0",
         "fix": "추가 작업 중단"
+      }
+    },
+    {
+      "id": "closeness",
+      "name": "클로즈니스 (팬덤 IP 메시지 앱 데모)",
+      "url": "https://official-closeness.vercel.app",
+      "status": "active",
+      "pages": [
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 211
+        }
+      ],
+      "api": [],
+      "findings": [
+        {
+          "level": "warn",
+          "check": "no-analytics",
+          "msg": "방문자 측정 도구가 없음 → 이 서비스는 판정할 숫자가 안 쌓임",
+          "fix": "Vercel이면 Analytics 탭에서 Enable 후 index.html에 스크립트 추가, Cloudflare면 Web Analytics 켜기"
+        },
+        {
+          "level": "warn",
+          "check": "og-image",
+          "msg": "링크 미리보기 이미지(og:image)가 없음 → 카톡·Threads에 공유하면 글자만 보임",
+          "fix": "1200×630 이미지를 만들어 <meta property=\"og:image\" content=\"https://…/og.png\"> 추가"
+        },
+        {
+          "level": "warn",
+          "check": "launch-review",
+          "msg": "배포 17일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
+        },
+        {
+          "level": "info",
+          "check": "no-repo",
+          "msg": "GitHub 리포 없음 → 코드 백업·피드백 이슈 수집이 안 됨"
+        }
+      ],
+      "verdict": {
+        "bucket": "retire",
+        "reason": "돈 낼 사람이 정해지지 않음",
+        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
+      },
+      "trend": {
+        "dir": "unknown",
+        "label": "숫자 없음",
+        "latest": null
+      },
+      "portals": [],
+      "launch": [
+        {
+          "step": "deploy",
+          "label": "배포",
+          "done": true,
+          "auto": true,
+          "how": "배포 후 services.json에 url 등록"
+        },
+        {
+          "step": "analytics",
+          "label": "방문자 측정",
+          "done": false,
+          "auto": true,
+          "how": "Analytics Enable 후 프로덕션 재배포"
+        },
+        {
+          "step": "preview",
+          "label": "링크 미리보기",
+          "done": false,
+          "auto": true,
+          "how": "1200×630 og:image 추가"
+        },
+        {
+          "step": "search",
+          "label": "검색 등록",
+          "done": null,
+          "auto": false,
+          "how": "필요 없으면 그대로 두기 (해당 없음)"
+        },
+        {
+          "step": "promote",
+          "label": "홍보·포털 올리기",
+          "done": false,
+          "auto": false,
+          "how": "홍보했으면 services.json \"launch\": { \"promoted\": \"날짜 채널\" }"
+        },
+        {
+          "step": "review",
+          "label": "첫 주 숫자 확인",
+          "done": false,
+          "auto": false,
+          "how": "배포 7일 뒤 방문자·유입 확인 → \"launch\": { \"reviewed\": \"날짜 한 줄 판정\" }"
+        }
+      ],
+      "state": "warn",
+      "next": {
+        "level": "warn",
+        "msg": "돈 낼 사람이 정해지지 않음",
+        "fix": "돈 낼 사람을 한 줄로 쓸 수 있으면 payer에 적고 재평가, 아니면 접기"
       }
     }
   ]
