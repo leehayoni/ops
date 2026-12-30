@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T06:23:16.559Z",
+  "checkedAt": "2026-12-30T16:59:31.060Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 190
+          "ms": 252
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 645
+          "ms": 766
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 565
+          "ms": 628
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 140
+          "ms": 170
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 21
+          "ms": 49
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 28
+          "ms": 59
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 186,
+          "ms": 156,
           "asOf": "2026-11-23"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 82
+          "ms": 207
         }
       ],
       "api": [],
@@ -421,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 110
+          "ms": 201
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 38
+          "ms": 41
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 39
+          "ms": 87
         }
       ],
       "api": [],
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 99
+          "ms": 148
         }
       ],
       "api": [],
@@ -567,20 +567,20 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 25일 · 주 방문 10명 · 매출 0",
+        "reason": "배포 25일 · 주 방문 23명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
         "dir": "down",
-        "label": "주 10명 ↓ (2026-12-23 27명 대비 -63%)",
-        "latest": 10,
-        "date": "2026-12-30"
+        "label": "주 23명 ↓ (2026-12-24 27명 대비 -15%)",
+        "latest": 23,
+        "date": "2026-12-31"
       },
       "metrics": {
-        "date": "2026-12-30",
-        "visitors7d": 10,
+        "date": "2026-12-31",
+        "visitors7d": 23,
         "revenue": 0,
-        "note": "GoatCounter 7일 방문 10"
+        "note": "GoatCounter 7일 방문 23"
       },
       "portals": [],
       "launch": [
@@ -630,7 +630,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 25일 · 주 방문 10명 · 매출 0",
+        "msg": "배포 25일 · 주 방문 23명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 126
+          "ms": 148
         }
       ],
       "api": [],
