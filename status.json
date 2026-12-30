@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T23:37:05.779Z",
+  "checkedAt": "2026-12-30T06:23:16.559Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 167
+          "ms": 190
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 663
+          "ms": 645
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 549
+          "ms": 565
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 112
+          "ms": 140
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 14
+          "ms": 21
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 14
+          "ms": 28
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 117,
+          "ms": 186,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,12 +206,12 @@
         {
           "level": "warn",
           "check": "stale-data",
-          "msg": "가격 데이터 기준일 2026-11-23 (36일 지남) → 가격 재확인 필요"
+          "msg": "가격 데이터 기준일 2026-11-23 (37일 지남) → 가격 재확인 필요"
         },
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 36일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 37일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 131
+          "ms": 82
         }
       ],
       "api": [],
@@ -421,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 114
+          "ms": 110
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 47
+          "ms": 38
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 47
+          "ms": 39
         }
       ],
       "api": [],
@@ -445,7 +445,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 25일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 26일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 146
+          "ms": 99
         }
       ],
       "api": [],
@@ -556,7 +556,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 24일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 25일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -567,7 +567,7 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 24일 · 주 방문 10명 · 매출 0",
+        "reason": "배포 25일 · 주 방문 10명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -630,7 +630,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 24일 · 주 방문 10명 · 매출 0",
+        "msg": "배포 25일 · 주 방문 10명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 96
+          "ms": 126
         }
       ],
       "api": [],
@@ -663,7 +663,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 17일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 18일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
