@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T23:38:05.054Z",
+  "checkedAt": "2026-12-31T06:19:41.244Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 132
+          "ms": 386
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 734
+          "ms": 639
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 726
+          "ms": 773
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 154
+          "ms": 143
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 28
+          "ms": 256
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 29
+          "ms": 98
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 209,
+          "ms": 126,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,12 +206,12 @@
         {
           "level": "warn",
           "check": "stale-data",
-          "msg": "가격 데이터 기준일 2026-11-23 (37일 지남) → 가격 재확인 필요"
+          "msg": "가격 데이터 기준일 2026-11-23 (38일 지남) → 가격 재확인 필요"
         },
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 37일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 38일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 183
+          "ms": 391
         }
       ],
       "api": [],
@@ -421,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 148
+          "ms": 131
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 111
+          "ms": 81
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 99
+          "ms": 92
         }
       ],
       "api": [],
@@ -445,7 +445,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 26일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 27일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -470,7 +470,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-29T12:15:07Z",
+        "lastCommit": "2026-12-31T02:58:38Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 174
+          "ms": 163
         }
       ],
       "api": [],
@@ -556,7 +556,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 25일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 26일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -567,7 +567,7 @@
       ],
       "verdict": {
         "bucket": "retire",
-        "reason": "배포 25일 · 주 방문 23명 · 매출 0",
+        "reason": "배포 26일 · 주 방문 23명 · 매출 0",
         "fix": "추가 작업 중단"
       },
       "trend": {
@@ -630,7 +630,7 @@
       "state": "warn",
       "next": {
         "level": "warn",
-        "msg": "배포 25일 · 주 방문 23명 · 매출 0",
+        "msg": "배포 26일 · 주 방문 23명 · 매출 0",
         "fix": "추가 작업 중단"
       }
     },
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 360
+          "ms": 374
         }
       ],
       "api": [],
@@ -663,7 +663,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 18일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 19일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
