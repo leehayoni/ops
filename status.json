@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T06:53:18.333Z",
+  "checkedAt": "2027-01-01T17:23:34.525Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 248
+          "ms": 211
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 625
+          "ms": 686
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 631
+          "ms": 567
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 61
+          "ms": 117
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 44
+          "ms": 20
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 21
+          "ms": 20
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 113,
+          "ms": 105,
           "asOf": "2026-11-23"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 78
+          "ms": 122
         }
       ],
       "api": [],
@@ -426,12 +426,12 @@
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 51
+          "ms": 39
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 44
+          "ms": 42
         }
       ],
       "api": [],
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 160
+          "ms": 125
         }
       ],
       "api": [],
@@ -567,20 +567,20 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "매출 0 · 주 방문 44명",
+        "reason": "매출 0 · 주 방문 45명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       },
       "trend": {
         "dir": "up",
-        "label": "주 44명 ↑ (2026-12-25 25명 대비 +76%)",
-        "latest": 44,
-        "date": "2027-01-01"
+        "label": "주 45명 ↑ (2026-12-26 32명 대비 +41%)",
+        "latest": 45,
+        "date": "2027-01-02"
       },
       "metrics": {
-        "date": "2027-01-01",
-        "visitors7d": 44,
+        "date": "2027-01-02",
+        "visitors7d": 45,
         "revenue": 0,
-        "note": "GoatCounter 7일 방문 44"
+        "note": "GoatCounter 7일 방문 45"
       },
       "portals": [],
       "launch": [
@@ -630,7 +630,7 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "매출 0 · 주 방문 44명",
+        "msg": "매출 0 · 주 방문 45명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       }
     },
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 62
+          "ms": 114
         }
       ],
       "api": [],
