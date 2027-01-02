@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T23:36:21.602Z",
+  "checkedAt": "2027-01-02T06:10:01.141Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 215
+          "ms": 120
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 631
+          "ms": 643
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 651
+          "ms": 532
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 132
+          "ms": 63
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 28
+          "ms": 21
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 58
+          "ms": 11
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 92,
+          "ms": 104,
           "asOf": "2026-11-23"
         }
       ],
@@ -206,12 +206,12 @@
         {
           "level": "warn",
           "check": "stale-data",
-          "msg": "가격 데이터 기준일 2026-11-23 (39일 지남) → 가격 재확인 필요"
+          "msg": "가격 데이터 기준일 2026-11-23 (40일 지남) → 가격 재확인 필요"
         },
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 39일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 40일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 140
+          "ms": 58
         }
       ],
       "api": [],
@@ -421,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 83
+          "ms": 224
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 69
+          "ms": 42
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 77
+          "ms": 64
         }
       ],
       "api": [],
@@ -445,7 +445,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 28일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 29일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         }
       ],
@@ -470,7 +470,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2026-12-31T02:58:38Z",
+        "lastCommit": "2027-01-02T06:08:59Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 86
+          "ms": 119
         }
       ],
       "api": [],
@@ -556,7 +556,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 27일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 28일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 102
+          "ms": 59
         }
       ],
       "api": [],
@@ -663,7 +663,7 @@
         {
           "level": "warn",
           "check": "launch-review",
-          "msg": "배포 20일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
+          "msg": "배포 21일째, 첫 주 숫자 확인이 안 됨 → 계속할지 접을지 판정할 때",
           "fix": "Vercel Analytics에서 7일 방문자·유입 확인 후 services.json launch.reviewed에 한 줄 판정 기록"
         },
         {
