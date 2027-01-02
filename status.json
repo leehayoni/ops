@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T06:10:01.141Z",
+  "checkedAt": "2027-01-02T13:42:03.289Z",
   "results": [
     {
       "id": "dolbom-map",
@@ -32,19 +32,19 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 120
+          "ms": 123
         }
       ],
       "api": [
         {
           "name": "커피 버튼",
           "status": 200,
-          "ms": 643
+          "ms": 665
         },
         {
           "name": "기록판",
           "status": 200,
-          "ms": 532
+          "ms": 620
         }
       ],
       "findings": [
@@ -169,24 +169,24 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 63
+          "ms": 101
         },
         {
           "path": "/build",
           "status": 200,
-          "ms": 21
+          "ms": 11
         },
         {
           "path": "/llm-cost",
           "status": 200,
-          "ms": 11
+          "ms": 14
         }
       ],
       "api": [
         {
           "name": "스택 추천 API",
           "status": 200,
-          "ms": 104,
+          "ms": 69,
           "asOf": "2026-11-23"
         }
       ],
@@ -301,7 +301,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 58
+          "ms": 113
         }
       ],
       "api": [],
@@ -421,17 +421,17 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 224
+          "ms": 95
         },
         {
           "path": "/guide/",
           "status": 200,
-          "ms": 42
+          "ms": 63
         },
         {
           "path": "/notify/",
           "status": 200,
-          "ms": 64
+          "ms": 81
         }
       ],
       "api": [],
@@ -470,7 +470,7 @@
       "repo": {
         "name": "leehayoni/haylab",
         "private": true,
-        "lastCommit": "2027-01-02T06:08:59Z",
+        "lastCommit": "2027-01-02T07:24:03Z",
         "openUserIssues": 0,
         "newUserIssues7d": 0,
         "issues": []
@@ -542,7 +542,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 119
+          "ms": 70
         }
       ],
       "api": [],
@@ -567,20 +567,20 @@
       ],
       "verdict": {
         "bucket": "update",
-        "reason": "매출 0 · 주 방문 45명",
+        "reason": "매출 0 · 주 방문 48명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       },
       "trend": {
         "dir": "up",
-        "label": "주 45명 ↑ (2026-12-26 32명 대비 +41%)",
-        "latest": 45,
+        "label": "주 48명 ↑ (2026-12-26 32명 대비 +50%)",
+        "latest": 48,
         "date": "2027-01-02"
       },
       "metrics": {
         "date": "2027-01-02",
-        "visitors7d": 45,
+        "visitors7d": 48,
         "revenue": 0,
-        "note": "GoatCounter 7일 방문 45"
+        "note": "GoatCounter 7일 방문 48"
       },
       "portals": [],
       "launch": [
@@ -630,7 +630,7 @@
       "state": "warn",
       "next": {
         "level": "info",
-        "msg": "매출 0 · 주 방문 45명",
+        "msg": "매출 0 · 주 방문 48명",
         "fix": "돈 받는 장치의 전환을 한 번 더 시도"
       }
     },
@@ -643,7 +643,7 @@
         {
           "path": "/",
           "status": 200,
-          "ms": 59
+          "ms": 35
         }
       ],
       "api": [],
